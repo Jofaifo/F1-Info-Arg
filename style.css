@@ -2506,3 +2506,59 @@ p { margin: 0 0 1rem; color: var(--muted); }
         scroll-behavior: auto !important;
     }
 }
+
+/* ─── DETALLE DE CARRERA (race.html) ─────────────────────────────────────────── */
+.rd-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.rd-meta-item {
+    display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.6rem 1rem; border-radius: 12px; min-width: 150px;
+    background: rgba(128, 128, 128, 0.08); border: 1px solid var(--border-color);
+}
+.rd-meta-item .muted-text { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.rd-meta-item a { color: inherit; }
+.rd-podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin-bottom: 1.5rem; }
+.rd-podium-card {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem; text-align: center;
+    padding: 1rem 0.6rem; border-radius: 14px; text-decoration: none; color: inherit;
+    background: rgba(128, 128, 128, 0.08); border: 1px solid var(--border-color); border-top: 4px solid;
+    transition: transform 0.15s;
+}
+.rd-podium-card:hover { transform: translateY(-3px); }
+.rd-medal { font-size: 1.6rem; line-height: 1; }
+.rd-podium-photo { width: 84px; height: 84px; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid; }
+.rd-h3 { margin: 1.4rem 0 0.6rem; font-size: 1.05rem; }
+.rd-table td, .rd-table th { padding: 0.45rem 0.5rem; }
+.rd-table a { color: inherit; text-decoration: none; }
+.rd-table a:hover { text-decoration: underline; }
+.rd-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; vertical-align: middle; }
+.rd-note { font-size: 0.8rem; margin: 0.6rem 0 0; }
+.rd-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.rd-nav-link {
+    padding: 0.5rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.88rem; color: inherit;
+    background: rgba(128, 128, 128, 0.1); border: 1px solid var(--border-color);
+}
+.rd-nav-link:hover { border-color: var(--accent-color); }
+.rd-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.rd-chip {
+    padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.78rem; text-decoration: none; color: inherit;
+    background: rgba(128, 128, 128, 0.1); border: 1px solid var(--border-color);
+}
+.rd-chip:hover { border-color: var(--accent-color); }
+.rd-chip.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
+@media (max-width: 640px) {
+    .rd-podium { grid-template-columns: 1fr; }
+    .rd-podium-card { flex-direction: row; justify-content: flex-start; text-align: left; gap: 0.8rem; border-top-width: 1px; border-left: 4px solid var(--border-color); }
+    .rd-podium-photo { width: 56px; height: 56px; }
+}
+
+/* ─── SECCIÓN DE UN PILOTO (colapinto.html) ──────────────────────────────────── */
+.sp-hero { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+.sp-photo { width: 170px; height: 180px; object-fit: cover; object-position: top; border-radius: 16px; }
+.sp-hero-info { flex: 1; min-width: 260px; }
+.sp-name { margin: 0 0 0.2rem; }
+.sp-h2h { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+.sp-h2h-side { font-size: 0.95rem; white-space: nowrap; }
+.sp-h2h-side strong { font-size: 1.3rem; }
+.sp-h2h-bar { flex: 1; min-width: 160px; height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: rgba(128, 128, 128, 0.2); }
+.sp-h2h-bar span { display: block; height: 100%; }
+tr.sp-ahead td { background: rgba(60, 200, 120, 0.1); }

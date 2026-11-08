@@ -1,12 +1,13 @@
 // F1 Info ARG — Service Worker
 // Rutas relativas al lugar donde está instalado el sitio: funciona en la raíz de un dominio
 // (Cloudflare) y también bajo una subcarpeta (GitHub Pages).
-const CACHE_NAME = 'f1arg-v7';
+const CACHE_NAME = 'f1arg-v10';
 const SCOPE = self.registration.scope;
 const STATIC_ASSETS = [
     './', 'index.html', 'drivers.html', 'teams.html', 'calendar.html', 'circuits.html',
     'compare.html', 'stats.html', 'timeline.html', 'predictor.html', 'trivia.html',
     'rookies.html', 'glossary.html', 'today.html', 'search.html', 'driver.html', 'team.html',
+    'race.html', 'colapinto.html',
     'data.js', 'calendar-sessions.js', 'main.js', 'style.css', 'manifest.json',
     'img/logo-f1arg.jpg', 'img/icon-192.png'
 ].map(p => new URL(p, SCOPE).href);

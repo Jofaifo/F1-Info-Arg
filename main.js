@@ -120,7 +120,7 @@ function renderDriverStandings() {
         positionCell.textContent = idx + 1;
 
         const nameCell = document.createElement('td');
-        nameCell.textContent = driver.name;
+        nameCell.textContent = driver.name + (driver.substitute ? ' (suplente)' : '');
 
         const teamCell = document.createElement('td');
         teamCell.appendChild(createTeamCell(driver.team, driver.code, driver.colorClass, driver.teamSlug));
@@ -277,7 +277,7 @@ function renderDriverDetail(slug) {
         const pts = rp.total;
         const rowClass = pos === 1 ? 'row-win' : (pos && pos <= 3 ? 'row-podium' : '');
         return `<tr class="${rowClass}">
-            <td>${race.flag} ${race.name}${race.sprint ? ' <em class="sprint-tag">S</em>' : ''}</td>
+            <td><a href="race.html?round=${race.round}">${race.flag} ${race.name}</a>${race.sprint ? ' <em class="sprint-tag">S</em>' : ''}</td>
             <td class="pos-cell">${posLabel}</td>
             <td class="pts-mini">${pts > 0 ? '+' + pts : '—'}${rp.sprint > 0 ? ` <small class="muted-text" title="Incluye ${rp.sprint} pts del sprint">(${rp.sprint} S)</small>` : ''}</td>
         </tr>`;
@@ -592,8 +592,13 @@ function renderCalendar(filter) {
                 ? '<span class="race-status next">🔜 PRÓXIMA</span>'
                 : '<span class="race-status">⏳</span>';
 
+        const hasResult = (window.races || []).some(r => r.round === race.round);
         const winnerHtml = race.status === 'done'
-            ? (race.winner ? `<span class="race-winner">🏆 ${race.winner}</span>` : '<span class="race-winner">⏳ Resultado pendiente</span>')
+            ? (race.winner
+                ? (hasResult
+                    ? `<a class="race-winner" href="race.html?round=${race.round}" title="Ver resultado completo">🏆 ${race.winner} →</a>`
+                    : `<span class="race-winner">🏆 ${race.winner}</span>`)
+                : '<span class="race-winner">⏳ Resultado pendiente</span>')
             : '';
 
         const scheduleHtml = (sess && sess.sessions && race.status !== 'done')
@@ -703,6 +708,265 @@ function renderHomeStats() {
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
+// ─── RENDER: DETALLE DE UNA CARRERA ──────────────────────────────────────────
+function renderRaceDetail() {
+    const content = document.getElementById('race-content');
+    const title = document.getElementById('race-title');
+    const subtitle = document.getElementById('race-subtitle');
+    if (!content || !title || !subtitle) return;
+
+    const round = parseInt(new URLSearchParams(window.location.search).get('round'), 10);
+    const races = window.races || [];
+    const drivers = window.drivers || [];
+    const idx = races.findIndex(r => r.round === round);
+    const cal = (window.calendar || []).find(c => c.round === round);
+
+    const chips = races.map(r =>
+        `<a class="rd-chip${r.round === round ? ' active' : ''}" href="race.html?round=${r.round}" title="${escapeHtml(r.name)}">${r.flag} ${escapeHtml(r.short)}</a>`
+    ).join('');
+
+    if (idx < 0) {
+        title.textContent = cal ? cal.name : 'Carrera no encontrada';
+        subtitle.textContent = cal
+            ? 'Todavía no hay resultados cargados para esta carrera.'
+            : 'Elegí una de las carreras disputadas.';
+        content.innerHTML = `<p class="empty-message">${cal ? '⏳ Resultado pendiente.' : 'No existe esta carrera.'}</p>
+            <div class="rd-chips">${chips}</div>`;
+        return;
+    }
+
+    const race = races[idx];
+    const raceTitle = cal ? cal.name : `GP de ${race.name}`;
+    document.title = `${raceTitle} 2026 — Resultados — F1 Info ARG`;
+
+    const fmtLong = iso => {
+        if (!iso) return '';
+        const s = new Date(iso + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        return s.charAt(0).toUpperCase() + s.slice(1);
+    };
+    title.innerHTML = `${race.flag} ${escapeHtml(raceTitle)}`;
+    subtitle.textContent = [`Ronda ${race.round}`, cal && fmtLong(cal.date), cal && cal.circuit].filter(Boolean).join(' · ');
+
+    const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+    const byName = n => drivers.find(d => d.name === n);
+    const driverLink = d => d
+        ? `<a href="driver.html?slug=${d.slug}">${escapeHtml(d.name)}</a>`
+        : '<span class="muted-text">Sin dato</span>';
+
+    const classified = drivers.filter(d => d.raceResults && d.raceResults[idx] != null)
+        .sort((a, b) => a.raceResults[idx] - b.raceResults[idx]);
+    const absent = drivers.filter(d => d.raceResults && d.raceResults[idx] == null && !d.substitute);
+
+    const teamOf = d => {
+        const slug = window.getTeamSlugForRound(d, race.round);
+        return { slug, obj: window.findConstructorBySlug(slug), color: window.getTeamColor(slug) };
+    };
+
+    // Podio
+    const podium = classified.slice(0, 3).map(d => {
+        const t = teamOf(d);
+        const pos = d.raceResults[idx];
+        return `<a class="rd-podium-card" href="driver.html?slug=${d.slug}" style="border-top-color:${t.color}">
+            <span class="rd-medal">${medals[pos]}</span>
+            ${d.photo ? `<img class="rd-podium-photo" src="${d.photo}" alt="${escapeHtml(d.name)}" style="border-color:${t.color}">` : ''}
+            <strong>${escapeHtml(d.name)}</strong>
+            <span class="muted-text">${t.obj ? escapeHtml(t.obj.name) : ''}</span>
+        </a>`;
+    }).join('');
+
+    // Clasificación de la carrera
+    const raceRows = classified.map(d => {
+        const pos = d.raceResults[idx];
+        const rp = window.getRoundPoints(d, idx);
+        const t = teamOf(d);
+        const sp = d.sprintResults ? d.sprintResults[idx] : null;
+        const cls = pos === 1 ? 'row-win' : (pos <= 3 ? 'row-podium' : '');
+        return `<tr class="${cls}">
+            <td class="pos-cell">${medals[pos] ? medals[pos] + ' ' : ''}${pos}º</td>
+            <td><span class="rd-dot" style="background:${t.color}"></span>${driverLink(d)}${d.substitute ? ' <em class="sprint-tag">suplente</em>' : ''}</td>
+            <td>${t.obj ? escapeHtml(t.obj.name) : ''}</td>
+            ${race.sprint ? `<td class="pos-cell">${sp != null ? sp + 'º' : '—'}</td>` : ''}
+            <td class="pts-mini">${rp.total > 0 ? '+' + rp.total : '—'}${rp.sprint > 0 ? ` <small class="muted-text" title="Incluye ${rp.sprint} pts del sprint">(${rp.sprint} S)</small>` : ''}</td>
+        </tr>`;
+    }).join('');
+
+    // Clasificación del sprint (si hubo)
+    let sprintHtml = '';
+    if (race.sprint) {
+        const sprinters = drivers.filter(d => d.sprintResults && d.sprintResults[idx] != null)
+            .sort((a, b) => a.sprintResults[idx] - b.sprintResults[idx]);
+        if (sprinters.length) {
+            sprintHtml = `<h3 class="rd-h3">⚡ Sprint</h3>
+            <table class="results-mini-table rd-table"><thead><tr><th>Pos.</th><th>Piloto</th><th>Equipo</th><th>Pts.</th></tr></thead><tbody>
+            ${sprinters.map(d => {
+                const p = d.sprintResults[idx], t = teamOf(d);
+                const pts = window.getRoundPoints(d, idx).sprint;
+                return `<tr class="${p === 1 ? 'row-win' : (p <= 3 ? 'row-podium' : '')}">
+                    <td class="pos-cell">${medals[p] ? medals[p] + ' ' : ''}${p}º</td>
+                    <td><span class="rd-dot" style="background:${t.color}"></span>${driverLink(d)}${d.substitute ? ' <em class="sprint-tag">suplente</em>' : ''}</td>
+                    <td>${t.obj ? escapeHtml(t.obj.name) : ''}</td>
+                    <td class="pts-mini">${pts > 0 ? '+' + pts : '—'}</td></tr>`;
+            }).join('')}</tbody></table>`;
+        }
+    }
+
+    // Campeonato después de esta carrera
+    const afterRows = drivers.map(d => ({ d, pts: window.getCumulativePoints(d)[idx] || 0 }))
+        .sort((a, b) => b.pts - a.pts || a.d.name.localeCompare(b.d.name, 'es'))
+        .slice(0, 5);
+    const leaderPts = afterRows[0] ? afterRows[0].pts : 0;
+    const afterHtml = afterRows.map((x, i) => `<tr>
+        <td class="pos-cell">${i + 1}º</td>
+        <td><span class="rd-dot" style="background:${window.getTeamColor(x.d.teamSlug)}"></span>${driverLink(x.d)}</td>
+        <td class="pts-mini">${x.pts}${i > 0 ? ` <small class="muted-text">(-${leaderPts - x.pts})</small>` : ''}</td></tr>`).join('');
+
+    const prev = races[idx - 1], next = races[idx + 1];
+    const poleDriver = byName(race.polePosition), flDriver = byName(race.fastestLap);
+
+    content.innerHTML = `
+        <div class="rd-meta">
+            <div class="rd-meta-item"><span class="muted-text">Ganador</span><strong>${driverLink(classified[0])}</strong></div>
+            <div class="rd-meta-item"><span class="muted-text">Pole position</span><strong>${driverLink(poleDriver)}</strong></div>
+            <div class="rd-meta-item"><span class="muted-text">Vuelta rápida</span><strong>${race.fastestLap ? driverLink(flDriver) : '<span class="muted-text">Sin dato</span>'}</strong></div>
+            ${race.sprint ? '<div class="rd-meta-item"><span class="muted-text">Formato</span><strong>Fin de semana con sprint</strong></div>' : ''}
+        </div>
+        <div class="rd-podium">${podium}</div>
+        <div class="detail-grid">
+            <div class="detail-card-main">
+                <h3 class="rd-h3">🏁 Clasificación de la carrera</h3>
+                <table class="results-mini-table rd-table">
+                    <thead><tr><th>Pos.</th><th>Piloto</th><th>Equipo</th>${race.sprint ? '<th>Sprint</th>' : ''}<th>Pts.</th></tr></thead>
+                    <tbody>${raceRows}</tbody>
+                </table>
+                ${absent.length ? `<p class="muted-text rd-note">No corrió${absent.length > 1 ? 'n' : ''}: ${absent.map(d => escapeHtml(d.name)).join(', ')}.</p>` : ''}
+                ${sprintHtml}
+            </div>
+            <div class="detail-aside">
+                <h3 class="rd-h3">📊 Campeonato tras esta carrera</h3>
+                <table class="results-mini-table rd-table"><tbody>${afterHtml}</tbody></table>
+                <p class="muted-text rd-note">Puntos de carrera y sprint acumulados hasta la ronda ${race.round}.</p>
+            </div>
+        </div>
+        <nav class="rd-nav">
+            ${prev ? `<a class="rd-nav-link" href="race.html?round=${prev.round}">← ${prev.flag} ${escapeHtml(prev.name)}</a>` : '<span></span>'}
+            <a class="rd-nav-link" href="calendar.html">📅 Calendario</a>
+            ${next ? `<a class="rd-nav-link" href="race.html?round=${next.round}">${next.flag} ${escapeHtml(next.name)} →</a>` : '<span></span>'}
+        </nav>
+        <div class="rd-chips">${chips}</div>`;
+}
+
+// ─── RENDER: SECCIÓN DE COLAPINTO ─────────────────────────────────────────────
+function renderColapinto() {
+    const el = document.getElementById('colapinto-content');
+    if (!el) return;
+    const d = window.findDriverBySlug('franco-colapinto');
+    if (!d) { el.innerHTML = '<p class="empty-message">No hay datos de Colapinto.</p>'; return; }
+
+    const races = window.races || [];
+    const mate = window.drivers.find(x => x.teamSlug === d.teamSlug && x.slug !== d.slug && !x.substitute) || null;
+    const color = window.getTeamColor(d.teamSlug);
+    const mateColor = mate ? window.getTeamColor(mate.teamSlug) : '#888';
+    const sorted = window.getSortedDrivers();
+    const position = sorted.findIndex(x => x.slug === d.slug) + 1;
+    const teamObj = window.findConstructorBySlug(d.teamSlug);
+
+    const rows = races.map((race, i) => ({
+        race, i,
+        pos: d.raceResults[i], mpos: mate ? mate.raceResults[i] : null,
+        pts: window.getRoundPoints(d, i).total, mpts: mate ? window.getRoundPoints(mate, i).total : 0,
+    }));
+    const raced = rows.filter(x => x.pos != null);
+    const scoring = rows.filter(x => x.pts > 0);
+    const best = raced.length ? Math.min(...raced.map(x => x.pos)) : null;
+    const bestRaces = raced.filter(x => x.pos === best);
+    const avg = raced.length ? raced.reduce((s, x) => s + x.pos, 0) / raced.length : 0;
+    const both = rows.filter(x => x.pos != null && x.mpos != null);
+    const ahead = both.filter(x => x.pos < x.mpos).length;
+    const behind = both.length - ahead;
+    const bestRound = bestRaces[0];
+
+    // Gráfico de puntos acumulados (Colapinto vs compañero)
+    const W = 560, H = 210, P = { t: 14, r: 16, b: 30, l: 38 };
+    const iW = W - P.l - P.r, iH = H - P.t - P.b;
+    const cumA = window.getCumulativePoints(d);
+    const cumB = mate ? window.getCumulativePoints(mate) : [];
+    const maxY = Math.max(...cumA, ...cumB, 1);
+    const n = races.length;
+    const xS = i => P.l + (n > 1 ? (i / (n - 1)) * iW : iW / 2);
+    const yS = v => P.t + iH - (v / maxY) * iH;
+    const line = (vals, c, w) => vals.length > 1
+        ? `<polyline points="${vals.map((v, i) => `${xS(i)},${yS(v)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>` : '';
+    const grid = [0, 0.5, 1].map(t => {
+        const y = P.t + iH - t * iH;
+        return `<line x1="${P.l}" x2="${P.l + iW}" y1="${y}" y2="${y}" stroke="rgba(128,128,128,0.2)"/><text x="${P.l - 5}" y="${y + 3}" text-anchor="end" fill="#888" font-size="9">${Math.round(t * maxY)}</text>`;
+    }).join('');
+    const labels = races.map((r, i) => `<text x="${xS(i)}" y="${H - 8}" text-anchor="middle" fill="#888" font-size="8">${escapeHtml(r.short)}</text>`).join('');
+    const dots = cumA.map((v, i) => `<circle cx="${xS(i)}" cy="${yS(v)}" r="3.5" fill="${color}"><title>${escapeHtml(races[i].name)}: ${v} pts</title></circle>`).join('');
+    const chart = `<svg viewBox="0 0 ${W} ${H}" class="points-chart" role="img" aria-label="Puntos acumulados de Colapinto${mate ? ' y ' + escapeHtml(mate.name) : ''}">
+        ${grid}${labels}${mate ? line(cumB, mateColor, 2) : ''}${line(cumA, color, 3)}${dots}</svg>`;
+
+    // Tabla carrera por carrera
+    const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+    const fmtPos = p => p == null ? '<span class="dnf">—</span>' : (medals[p] ? medals[p] + ' ' : '') + p + 'º';
+    const tableRows = rows.map(x => {
+        const win = x.pos != null && x.mpos != null ? (x.pos < x.mpos ? 'ahead' : 'behind') : '';
+        return `<tr class="${win === 'ahead' ? 'sp-ahead' : ''}">
+            <td><a href="race.html?round=${x.race.round}">${x.race.flag} ${escapeHtml(x.race.name)}</a>${x.race.sprint ? ' <em class="sprint-tag">S</em>' : ''}</td>
+            <td class="pos-cell">${fmtPos(x.pos)}</td>
+            <td class="pts-mini">${x.pts > 0 ? '+' + x.pts : '—'}</td>
+            ${mate ? `<td class="pos-cell">${fmtPos(x.mpos)}</td><td class="pts-mini">${x.mpts > 0 ? '+' + x.mpts : '—'}</td>` : ''}
+        </tr>`;
+    }).join('');
+
+    // Momentos de la temporada, calculados con los datos
+    const items = [];
+    if (bestRound) items.push(`Mejor resultado: <strong>${best}º</strong> en ${bestRaces.map(x => `${x.race.flag} ${escapeHtml(x.race.name)}`).join(' y ')}${bestRound.pts ? ` (+${bestRound.pts} pts)` : ''}.`);
+    items.push(`Sumó puntos en <strong>${scoring.length}</strong> de ${races.length} fechas (contando carreras y sprints).`);
+    if (both.length && mate) items.push(`Terminó por delante de ${escapeHtml(mate.name)} en <strong>${ahead}</strong> de ${both.length} carreras en las que corrieron los dos.`);
+    const gpTop10 = raced.filter(x => x.pos <= 10).length;
+    items.push(`Terminó dentro de los 10 primeros en <strong>${gpTop10}</strong> carreras.`);
+
+    const flagHtml = d.flagImg ? `<img src="${d.flagImg}" alt="${escapeHtml(d.nationality)}" class="detail-flag-img">` : (d.flag || '');
+    el.innerHTML = `
+        <div class="sp-hero">
+            ${d.photo ? `<img class="driver-photo sp-photo" src="${d.photo}" alt="${escapeHtml(d.name)}" style="border:3px solid ${color};box-shadow:0 0 18px ${color}44">` : ''}
+            <div class="sp-hero-info">
+                <h2 class="sp-name">${flagHtml} ${escapeHtml(d.name)}</h2>
+                <p class="muted-text">${escapeHtml(d.team)} · ${escapeHtml(d.nationality)}</p>
+                <div class="driver-stats-row">
+                    <div class="driver-stat-pill" style="border-color:${color}"><span class="stat-pill-num">${position}º</span><span class="stat-pill-label">Campeonato</span></div>
+                    <div class="driver-stat-pill" style="border-color:${color}"><span class="stat-pill-num">${d.points}</span><span class="stat-pill-label">Puntos</span></div>
+                    <div class="driver-stat-pill" style="border-color:${color}"><span class="stat-pill-num">${best != null ? best + 'º' : '—'}</span><span class="stat-pill-label">Mejor resultado</span></div>
+                    <div class="driver-stat-pill" style="border-color:${color}"><span class="stat-pill-num">${scoring.length}</span><span class="stat-pill-label">Fechas con puntos</span></div>
+                    <div class="driver-stat-pill" style="border-color:${color}"><span class="stat-pill-num">${avg ? 'P' + avg.toFixed(1) : '—'}</span><span class="stat-pill-label">Llegada promedio</span></div>
+                </div>
+                <p class="driver-bio">${escapeHtml(d.bio)}</p>
+                <p><a class="detail-link-inline" href="driver.html?slug=${d.slug}">Ver ficha completa →</a>
+                   ${teamObj ? ` · <a class="detail-link-inline" href="team.html?slug=${teamObj.slug}">${escapeHtml(teamObj.name)} →</a>` : ''}</p>
+            </div>
+        </div>
+        ${mate && both.length ? `
+        <h3 class="rd-h3">⚔️ Frente a ${escapeHtml(mate.name)}</h3>
+        <div class="sp-h2h">
+            <span class="sp-h2h-side" style="color:${color}"><strong>${ahead}</strong> ${escapeHtml(d.name.split(' ').pop())}</span>
+            <div class="sp-h2h-bar"><span style="width:${(ahead / both.length) * 100}%;background:${color}"></span><span style="width:${(behind / both.length) * 100}%;background:${mateColor}"></span></div>
+            <span class="sp-h2h-side" style="color:${mateColor}">${escapeHtml(mate.name.split(' ').pop())} <strong>${behind}</strong></span>
+        </div>
+        <p class="muted-text rd-note">Posición final en las ${both.length} carreras en las que corrieron los dos. Puntos del campeonato: ${d.points} contra ${mate.points}.</p>` : ''}
+        <h3 class="rd-h3">📈 Puntos acumulados</h3>
+        <div class="chart-wrapper">${chart}
+            <p class="muted-text rd-note"><span style="color:${color}">●</span> ${escapeHtml(d.name)}${mate ? ` · <span style="color:${mateColor}">●</span> ${escapeHtml(mate.name)}` : ''}</p>
+        </div>
+        <h3 class="rd-h3">✨ Momentos de la temporada</h3>
+        <ul class="detail-list">${items.map(t => `<li>${t}</li>`).join('')}</ul>
+        <h3 class="rd-h3">🏁 Carrera por carrera</h3>
+        <table class="results-mini-table rd-table">
+            <thead><tr><th>Carrera</th><th>Colapinto</th><th>Pts.</th>${mate ? `<th>${escapeHtml(mate.name.split(' ').pop())}</th><th>Pts.</th>` : ''}</tr></thead>
+            <tbody>${tableRows}</tbody>
+        </table>
+        ${mate ? '<p class="muted-text rd-note">Las filas resaltadas son las carreras en las que terminó por delante de su compañero.</p>' : ''}`;
+}
+
 function initPage() {
     var body = document.body;
 
@@ -779,6 +1043,14 @@ function initPage() {
     }
     if (body.classList.contains('page-trivia')) {
         renderTrivia();
+        return;
+    }
+    if (body.classList.contains('page-race')) {
+        renderRaceDetail();
+        return;
+    }
+    if (body.classList.contains('page-colapinto')) {
+        renderColapinto();
         return;
     }
 }
@@ -1860,7 +2132,7 @@ function buildH2H() {
     const races = window.races;
 
     return teams.map(team => {
-        const pair = drivers.filter(d => d.teamSlug === team.slug);
+        const pair = drivers.filter(d => d.teamSlug === team.slug && !d.substitute);
         if (pair.length < 2) return '';
         const [dA, dB] = pair;
         const color = window.getTeamColor(team.slug);
@@ -1910,13 +2182,10 @@ function buildConstructorRaceHistory() {
     const history = {};
 
     teams.forEach(team => {
-        const teamDrivers = window.drivers.filter(d => d.teamSlug === team.slug);
         let cum = 0;
         history[team.slug] = [];
         for (let i = 0; i < n; i++) {
-            teamDrivers.forEach(d => {
-                cum += window.getRoundPoints(d, i).total;
-            });
+            cum += window.getTeamRoundPoints(team.slug, i);
             history[team.slug].push(cum);
         }
     });
@@ -2096,7 +2365,24 @@ function renderTimeline() {
 // ─── PREDICTOR ───────────────────────────────────────────────────────────────
 const PRED_KEY = 'f1arg_predictions';
 
+// Al agregar el GP de Bahréin como ronda 16, las rondas siguientes se corrieron un lugar:
+// las predicciones ya guardadas de la ronda 16 en adelante se pasan a su número nuevo (una sola vez).
+const PRED_MIGRATION_KEY = 'f1arg_predictions_shift16';
+function migratePredictions() {
+    if (safeStorage.get(PRED_MIGRATION_KEY)) return;
+    let data = {};
+    try { data = JSON.parse(safeStorage.get(PRED_KEY)) || {}; } catch { data = {}; }
+    const shifted = {};
+    Object.keys(data).forEach(k => {
+        const round = parseInt(k, 10);
+        shifted[round >= 16 ? round + 1 : round] = data[k];
+    });
+    safeStorage.set(PRED_KEY, JSON.stringify(shifted));
+    safeStorage.set(PRED_MIGRATION_KEY, '1');
+}
+
 function loadPredictions() {
+    migratePredictions();
     try { return JSON.parse(safeStorage.get(PRED_KEY)) || {}; }
     catch { return {}; }
 }
@@ -2138,7 +2424,7 @@ function renderPredictor() {
     }
 
     // Build prediction form for next race
-    const driverOptions = window.drivers.map(d =>
+    const driverOptions = window.drivers.filter(d => !d.substitute).map(d =>
         `<option value="${d.name}">${d.name} (${d.team})</option>`
     ).join('');
 
@@ -2294,10 +2580,11 @@ window.triviaQuestions = [
     // 2026
     { q: '¿Quién lidera el campeonato de pilotos en 2026?', opts: ['George Russell','Kimi Antonelli','Charles Leclerc','Lando Norris'], ans: 1, cat: '2026' },
     { q: '¿Qué reemplazó al DRS en el reglamento 2026?', opts: ['Aerodinámica activa y Manual Override Mode','Un segundo alerón fijo','Kinetic Push','Turbo Boost'], ans: 0, cat: '2026' },
-    { q: '¿Cuántas carreras tiene el calendario 2026 después de las cancelaciones?', opts: ['24','23','22','21'], ans: 2, cat: '2026' },
+    { q: '¿Cuántas carreras tiene el calendario 2026 después de las cancelaciones y los cambios de sede?', opts: ['24','23','22','21'], ans: 1, cat: '2026' },
     { q: '¿Cuál fue el primer equipo nuevo en entrar a la F1 en 2026?', opts: ['Audi','Cadillac','Andretti','Porsche'], ans: 1, cat: '2026' },
     { q: '¿Qué equipo presentó su livrée 2026 durante el Super Bowl LX?', opts: ['Audi','Williams','Cadillac','Haas'], ans: 2, cat: '2026' },
-    { q: '¿Qué par de GPs fue cancelado en 2026 por conflicto bélico?', opts: ['Turquía y Rusia','Bahrein y Arabia Saudita','Israel y Emiratos','Qatar y Kuwait'], ans: 1, cat: '2026' },
+    { q: '¿Qué par de GPs fue cancelado en abril de 2026 por conflicto bélico?', opts: ['Turquía y Rusia','Bahrein y Arabia Saudita','Israel y Emiratos','Qatar y Kuwait'], ans: 1, cat: '2026' },
+    { q: '¿En qué circuito se corrió finalmente el GP de Bahréin 2026?', opts: ['Sakhir, en Bahréin','Sepang, en Malasia','Marina Bay, en Singapur','Lusail, en Qatar'], ans: 1, cat: '2026' },
     { q: '¿Qué equipo contrató a Adrian Newey para diseñar su auto 2026?', opts: ['Ferrari','Red Bull','Aston Martin','Williams'], ans: 2, cat: '2026' },
     { q: '¿Cuál es el motor proveedor de Alpine en 2026?', opts: ['Renault','Ferrari','Honda','Mercedes'], ans: 3, cat: '2026' },
     { q: '¿Quién ganó la primera carrera de 2026 en Australia?', opts: ['Kimi Antonelli','Lando Norris','George Russell','Charles Leclerc'], ans: 2, cat: '2026' },
@@ -2608,6 +2895,21 @@ function initGlobalSearch() {
             });
         });
 
+        // Carreras disputadas
+        (window.races || []).forEach(r => {
+            const cal = (window.calendar || []).find(c => c.round === r.round);
+            const label = cal ? cal.name : `GP de ${r.name}`;
+            if (norm(label).includes(q) || norm(r.name).includes(q) || norm(r.short).includes(q)) {
+                results.push({
+                    type: 'race', score: 2,
+                    title: label, sub: `Resultados · ganó ${r.winner}`,
+                    href: `race.html?round=${r.round}`,
+                    color: '#E10600',
+                    icon: r.flag || '🏁'
+                });
+            }
+        });
+
         // Glossary
         (window.glossaryTerms || []).forEach(t => {
             if (norm(t.term).includes(q) || norm(t.full).includes(q)) {
@@ -2623,6 +2925,7 @@ function initGlobalSearch() {
 
         // Pages
         const pages = [
+            { title: 'Franco Colapinto', sub: 'Su temporada 2026 en detalle', href: 'colapinto.html', icon: '🇦🇷' },
             { title: 'Estadísticas', sub: 'Victorias, poles, récords', href: 'stats.html', icon: '📊' },
             { title: 'Timeline', sub: 'Evolución del campeonato', href: 'timeline.html', icon: '📈' },
             { title: 'Predictor', sub: 'Predecí el próximo podio', href: 'predictor.html', icon: '🎯' },
