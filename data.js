@@ -19,6 +19,10 @@ window.races = [
     { round: 17, name: 'Singapur', short: 'SGP', flag: '🇸🇬', winner: 'Max Verstappen', polePosition: 'Max Verstappen', fastestLap: 'Charles Leclerc', sprint: true },
     { round: 18, name: 'Estados Unidos', short: 'USA', flag: '🇺🇸', winner: 'Kimi Antonelli', polePosition: 'Kimi Antonelli', fastestLap: 'Charles Leclerc' },
     { round: 19, name: 'México', short: 'MEX', flag: '🇲🇽', winner: 'Max Verstappen', polePosition: 'Lewis Hamilton', fastestLap: 'Lewis Hamilton' },
+    { round: 20, name: 'Brasil', short: 'BRA', flag: '🇧🇷', winner: 'Lando Norris', polePosition: 'Lando Norris', fastestLap: 'Kimi Antonelli' },
+    { round: 21, name: 'Las Vegas', short: 'LVG', flag: '🇺🇸', winner: 'Max Verstappen', polePosition: 'Max Verstappen', fastestLap: 'Liam Lawson' },
+    { round: 22, name: 'Qatar', short: 'QAT', flag: '🇶🇦', winner: 'Kimi Antonelli', polePosition: 'George Russell', fastestLap: 'Kimi Antonelli' },
+    { round: 23, name: 'Abu Dhabi', short: 'ABU', flag: '🇦🇪', winner: 'Max Verstappen', polePosition: 'Isack Hadjar', fastestLap: 'Max Verstappen' },
 ];
 
 // ─── COLORES HEX POR EQUIPO ──────────────────────────────────────────────────
@@ -45,68 +49,68 @@ window.drivers = [
         flag: '🇮🇹', flagImg: 'img/flags/it.png',
         photo: 'img/drivers/kimi-antonelli.jpg',
         team: 'Mercedes', teamSlug: 'mercedes',
-        points: 380, code: 'ANT', colorClass: 'team-mercedes',
-        nationality: 'Italiano', age: 19,
-        wins: 9, podiums: 16, poles: 7, fastestLaps: 7,
-        bio: 'Joven fenómeno de Mercedes que lidera el campeonato con velocidad y madurez sorprendente para sus 19 años.',
-        raceResults: [2, 1, 1, 1, 1, 1, 16, 3, 15, 1, 3, 2, 1, 1, 5, 2, 3, 1, 3],
-        sprintResults: [null, 5, null, 6, 3, null, null, null, 1, null, null, 4, null, null, null, null, 4, null, null],
+        points: 442, code: 'ANT', colorClass: 'team-mercedes',
+        nationality: 'Italiano', age: 20,
+        wins: 10, podiums: 18, poles: 7, fastestLaps: 9,
+        bio: 'Campeón del mundo 2026 con Mercedes. Con 20 años se convirtió en el campeón más joven de la historia de la F1, un título que aseguró en el GP de México.',
+        raceResults: [2, 1, 1, 1, 1, 1, 16, 3, 15, 1, 3, 2, 1, 1, 5, 2, 3, 1, 3, 5, 4, 1, 3],
+        sprintResults: [null, 5, null, 6, 3, null, null, null, 1, null, null, 4, null, null, null, null, 4, null, null, null, null, null, null],
     },
     {
         slug: 'george-russell',
-        position: 4,
+        position: 3,
         name: 'George Russell',
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         photo: 'img/drivers/george-russell.jpg',
         team: 'Mercedes', teamSlug: 'mercedes',
-        points: 250, code: 'RUS', colorClass: 'team-mercedes',
+        points: 294, code: 'RUS', colorClass: 'team-mercedes',
         nationality: 'Británico', age: 27,
-        wins: 3, podiums: 8, poles: 5, fastestLaps: 2,
+        wins: 3, podiums: 9, poles: 6, fastestLaps: 2,
         bio: 'Russell mantiene el ritmo de Mercedes con actuaciones consistentes y rápidas en clasificación.',
-        raceResults: [1, 2, 4, 4, 19, 12, 2, 1, 2, 22, 7, 3, 2, 5, 1, 20, 9, 8, 6],
-        sprintResults: [null, 1, null, 4, 1, null, null, null, 4, null, null, 1, null, null, null, null, 20, null, null],
+        raceResults: [1, 2, 4, 4, 19, 12, 2, 1, 2, 22, 7, 3, 2, 5, 1, 20, 9, 8, 6, 4, 9, 2, 4],
+        sprintResults: [null, 1, null, 4, 1, null, null, null, 4, null, null, 1, null, null, null, null, 20, null, null, null, null, null, null],
     },
     {
         slug: 'charles-leclerc',
-        position: 5,
+        position: 6,
         name: 'Charles Leclerc',
         flag: '🇲🇨', flagImg: 'img/flags/mc.png',
         photo: 'img/drivers/charles-leclerc.jpg',
         team: 'Ferrari', teamSlug: 'ferrari',
-        points: 245, code: 'LEC', colorClass: 'team-ferrari',
+        points: 262, code: 'LEC', colorClass: 'team-ferrari',
         nationality: 'Monegasco', age: 27,
         wins: 1, podiums: 6, poles: 0, fastestLaps: 4,
         bio: 'Leclerc sigue siendo la punta de lanza de Ferrari con velocidad pura y determinación.',
-        raceResults: [3, 4, 3, 8, 4, 17, 15, 8, 1, 2, 4, 5, 22, 4, 4, 4, 2, 2, 4],
-        sprintResults: [null, 2, null, 3, 5, null, null, null, 5, null, null, 2, null, null, null, null, 3, null, null],
+        raceResults: [3, 4, 3, 8, 4, 17, 15, 8, 1, 2, 4, 5, 22, 4, 4, 4, 2, 2, 4, 8, 10, 7, 7],
+        sprintResults: [null, 2, null, 3, 5, null, null, null, 5, null, null, 2, null, null, null, null, 3, null, null, null, null, null, null],
     },
     {
         slug: 'lewis-hamilton',
-        position: 3,
+        position: 5,
         name: 'Lewis Hamilton',
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         photo: 'img/drivers/lewis-hamilton.jpg',
         team: 'Ferrari', teamSlug: 'ferrari',
-        points: 259, code: 'HAM', colorClass: 'team-ferrari',
+        points: 283, code: 'HAM', colorClass: 'team-ferrari',
         nationality: 'Británico', age: 40,
         wins: 1, podiums: 7, poles: 1, fastestLaps: 2,
         bio: 'Hamilton aporta experiencia y eficacia a Ferrari en una lucha cerrada por el título.',
-        raceResults: [4, 3, 6, 6, 2, 2, 1, 5, 3, 4, 5, 4, 6, 22, 6, 3, 6, 4, 2],
-        sprintResults: [null, 3, null, 7, 6, null, null, null, 2, null, null, 7, null, null, null, null, 2, null, null],
+        raceResults: [4, 3, 6, 6, 2, 2, 1, 5, 3, 4, 5, 4, 6, 22, 6, 3, 6, 4, 2, 9, 7, 6, 6],
+        sprintResults: [null, 3, null, 7, 6, null, null, null, 2, null, null, 7, null, null, null, null, 2, null, null, null, null, null, null],
     },
     {
         slug: 'lando-norris',
-        position: 6,
+        position: 4,
         name: 'Lando Norris',
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         photo: 'img/drivers/lando-norris.jpg',
         team: 'McLaren', teamSlug: 'mclaren',
-        points: 221, code: 'NOR', colorClass: 'team-mclaren',
+        points: 284, code: 'NOR', colorClass: 'team-mclaren',
         nationality: 'Británico', age: 25,
-        wins: 2, podiums: 5, poles: 3, fastestLaps: 2,
+        wins: 3, podiums: 7, poles: 4, fastestLaps: 2,
         bio: 'Norris combina agresividad y buen manejo para mantener a McLaren en la pelea.',
-        raceResults: [5, 19, 5, 2, 18, 19, 3, 7, 4, 7, 1, 1, 4, 3, 19, 9, 4, 5, 5],
-        sprintResults: [null, 4, null, 1, 2, null, null, null, 3, null, null, 3, null, null, null, null, 8, null, null],
+        raceResults: [5, 19, 5, 2, 18, 19, 3, 7, 4, 7, 1, 1, 4, 3, 19, 9, 4, 5, 5, 1, 2, 5, 5],
+        sprintResults: [null, 4, null, 1, 2, null, null, null, 3, null, null, 3, null, null, null, null, 8, null, null, null, null, null, null],
     },
     {
         slug: 'oscar-piastri',
@@ -115,12 +119,12 @@ window.drivers = [
         flag: '🇦🇺', flagImg: 'img/flags/au.png',
         photo: 'img/drivers/oscar-piastri.jpg',
         team: 'McLaren', teamSlug: 'mclaren',
-        points: 144, code: 'PIA', colorClass: 'team-mclaren',
+        points: 200, code: 'PIA', colorClass: 'team-mclaren',
         nationality: 'Australiano', age: 24,
-        wins: 0, podiums: 2, poles: 0, fastestLaps: 0,
+        wins: 0, podiums: 5, poles: 0, fastestLaps: 0,
         bio: 'Piastri muestra consistencia y velocidad, consolidando el buen momento de McLaren.',
-        raceResults: [21, 20, 2, 3, 11, 4, 5, 4, 11, 5, 20, 6, 5, 8, 13, 6, 5, 7, 13],
-        sprintResults: [null, 6, null, 2, 4, null, null, null, 7, null, null, 5, null, null, null, null, 14, null, null],
+        raceResults: [21, 20, 2, 3, 11, 4, 5, 4, 11, 5, 20, 6, 5, 8, 13, 6, 5, 7, 13, 6, 3, 3, 2],
+        sprintResults: [null, 6, null, 2, 4, null, null, null, 7, null, null, 5, null, null, null, null, 14, null, null, null, null, null, null],
     },
     {
         slug: 'max-verstappen',
@@ -129,12 +133,12 @@ window.drivers = [
         flag: '🇳🇱', flagImg: 'img/flags/nl.png',
         photo: 'img/drivers/max-verstappen.jpg',
         team: 'Red Bull Racing', teamSlug: 'red-bull-racing',
-        points: 261, code: 'VER', colorClass: 'team-redbull',
+        points: 341, code: 'VER', colorClass: 'team-redbull',
         nationality: 'Holandés', age: 27,
-        wins: 3, podiums: 11, poles: 2, fastestLaps: 2,
+        wins: 5, podiums: 14, poles: 3, fastestLaps: 3,
         bio: 'El tetracampeón sigue sumando puntos pero Red Bull lucha con el nuevo reglamento técnico.',
-        raceResults: [6, 16, 8, 5, 3, 22, 4, 2, 20, 3, 2, 22, 3, 2, 2, 1, 1, 3, 1],
-        sprintResults: [null, 9, null, 5, 7, null, null, null, 6, null, null, 6, null, null, null, null, 1, null, null],
+        raceResults: [6, 16, 8, 5, 3, 22, 4, 2, 20, 3, 2, 22, 3, 2, 2, 1, 1, 3, 1, 2, 1, 4, 1],
+        sprintResults: [null, 9, null, 5, 7, null, null, null, 6, null, null, 6, null, null, null, null, 1, null, null, null, null, null, null],
     },
     {
         slug: 'pierre-gasly',
@@ -143,12 +147,12 @@ window.drivers = [
         flag: '🇫🇷', flagImg: 'img/flags/fr.png',
         photo: 'img/drivers/pierre-gasly.jpg',
         team: 'Alpine', teamSlug: 'alpine',
-        points: 42, code: 'GAS', colorClass: 'team-alpine',
+        points: 54, code: 'GAS', colorClass: 'team-alpine',
         nationality: 'Francés', age: 29,
         wins: 0, podiums: 0, poles: 1, fastestLaps: 0,
         bio: 'Gasly aporta velocidad y solidez a Alpine con puntos clave en cada carrera.',
-        raceResults: [10, 6, 7, 21, 8, 7, 7, 13, 10, 11, 12, 10, 7, 12, 18, 16, 11, 10, 17],
-        sprintResults: [null, 11, null, 8, 20, null, null, null, 11, null, null, 8, null, null, null, null, 9, null, null],
+        raceResults: [10, 6, 7, 21, 8, 7, 7, 13, 10, 11, 12, 10, 7, 12, 18, 16, 11, 10, 17, 14, 5, 14, 9],
+        sprintResults: [null, 11, null, 8, 20, null, null, null, 11, null, null, 8, null, null, null, null, 9, null, null, null, null, null, null],
     },
     {
         slug: 'oliver-bearman',
@@ -157,12 +161,12 @@ window.drivers = [
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         photo: 'img/drivers/oliver-bearman.jpg',
         team: 'Haas', teamSlug: 'haas',
-        points: 23, code: 'BEA', colorClass: 'team-haas',
+        points: 24, code: 'BEA', colorClass: 'team-haas',
         nationality: 'Británico', age: 20,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Joven talento en Haas que ya sumó puntos importantes y demostró gran adaptabilidad.',
-        raceResults: [7, 5, 22, 11, 10, 20, 17, 14, 12, 14, 19, 21, 15, 16, 9, 14, 12, 22, 19],
-        sprintResults: [null, 8, null, 12, 18, null, null, null, 15, null, null, 15, null, null, null, null, 6, null, null],
+        raceResults: [7, 5, 22, 11, 10, 20, 17, 14, 12, 14, 19, 21, 15, 16, 9, 14, 12, 22, 19, 17, 13, 11, 10],
+        sprintResults: [null, 8, null, 12, 18, null, null, null, 15, null, null, 15, null, null, null, null, 6, null, null, null, null, null, null],
     },
     {
         slug: 'liam-lawson',
@@ -171,12 +175,12 @@ window.drivers = [
         flag: '🇳🇿', flagImg: 'img/flags/nz.png',
         photo: 'img/drivers/liam-lawson.jpg',
         team: 'Racing Bulls', teamSlug: 'racing-bulls',
-        points: 83, code: 'LAW', colorClass: 'team-racing-bulls',
+        points: 91, code: 'LAW', colorClass: 'team-racing-bulls',
         nationality: 'Neozelandés', age: 23,
-        wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
+        wins: 0, podiums: 0, poles: 0, fastestLaps: 1,
         bio: 'Lawson aporta ritmo y consistencia al equipo Racing Bulls en su primera temporada completa.',
-        raceResults: [13, 7, 9, 20, 7, 5, 8, 9, 6, 12, 8, 7, 14, 6, 12, 7, 7, 9, 7],
-        sprintResults: [null, 7, null, 14, 11, null, null, null, 8, null, null, 11, null, null, null, null, 5, null, null],
+        raceResults: [13, 7, 9, 20, 7, 5, 8, 9, 6, 12, 8, 7, 14, 6, 12, 7, 7, 9, 7, 7, 14, 9, 13],
+        sprintResults: [null, 7, null, 14, 11, null, null, null, 8, null, null, 11, null, null, null, null, 5, null, null, null, null, null, null],
         teamByRound: { 12: 'red-bull-racing', 13: 'red-bull-racing', 14: 'red-bull-racing' },
     },
     {
@@ -186,12 +190,12 @@ window.drivers = [
         flag: '🇦🇷', flagImg: 'img/flags/ar.png',
         photo: 'img/drivers/franco-colapinto.jpg',
         team: 'Alpine', teamSlug: 'alpine',
-        points: 27, code: 'COL', colorClass: 'team-alpine',
+        points: 35, code: 'COL', colorClass: 'team-alpine',
         nationality: 'Argentino', age: 21,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'El piloto de San Andrés de Giles sorprende con madurez y velocidad en su primera temporada completa en F1.',
-        raceResults: [14, 10, 16, 7, 6, 14, 10, 15, 9, 10, 15, 14, 9, 7, 17, 13, 21, 21, 15],
-        sprintResults: [null, 14, null, 10, 9, null, null, null, 12, null, null, 12, null, null, null, null, 19, null, null],
+        raceResults: [14, 10, 16, 7, 6, 14, 10, 15, 9, 10, 15, 14, 9, 7, 17, 13, 21, 21, 15, 13, 6, 13, 11],
+        sprintResults: [null, 14, null, 10, 9, null, null, null, 12, null, null, 12, null, null, null, null, 19, null, null, null, null, null, null],
     },
     {
         slug: 'isack-hadjar',
@@ -200,26 +204,26 @@ window.drivers = [
         flag: '🇫🇷', flagImg: 'img/flags/fr.png',
         photo: 'img/drivers/isack-hadjar.jpg',
         team: 'Red Bull Racing', teamSlug: 'red-bull-racing',
-        points: 107, code: 'HAD', colorClass: 'team-redbull',
+        points: 130, code: 'HAD', colorClass: 'team-redbull',
         nationality: 'Francés', age: 19,
-        wins: 0, podiums: 2, poles: 0, fastestLaps: 0,
+        wins: 0, podiums: 3, poles: 1, fastestLaps: 0,
         bio: 'Promesa de Red Bull que ya suma puntos importantes y acelera carrera a carrera.',
-        raceResults: [20, 8, 12, 22, 5, 3, 6, 6, 5, 6, 6, null, null, null, 3, 5, 10, 6, 9],
-        sprintResults: [null, 15, null, 9, 21, null, null, null, 9, null, null, null, null, null, null, null, 18, null, null],
+        raceResults: [20, 8, 12, 22, 5, 3, 6, 6, 5, 6, 6, null, null, null, 3, 5, 10, 6, 9, 3, 15, 8, 8],
+        sprintResults: [null, 15, null, 9, 21, null, null, null, 9, null, null, null, null, null, null, null, 18, null, null, null, null, null, null],
     },
     {
         slug: 'carlos-sainz',
-        position: 18,
+        position: 16,
         name: 'Carlos Sainz',
         flag: '🇪🇸', flagImg: 'img/flags/es.png',
         photo: 'img/drivers/carlos-sainz.jpg',
         team: 'Williams', teamSlug: 'williams',
-        points: 7, code: 'SAI', colorClass: 'team-williams',
+        points: 11, code: 'SAI', colorClass: 'team-williams',
         nationality: 'Español', age: 30,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Sainz suma puntos importantes y da experiencia clave al proyecto de Williams.',
-        raceResults: [15, 9, 15, 9, 9, 16, 12, 20, 17, 16, 18, 16, 13, 19, 10, 17, 14, 18, 12],
-        sprintResults: [null, 12, null, 13, 10, null, null, null, 17, null, null, 20, null, null, null, null, 12, null, null],
+        raceResults: [15, 9, 15, 9, 9, 16, 12, 20, 17, 16, 18, 16, 13, 19, 10, 17, 14, 18, 12, 19, 8, 15, 14],
+        sprintResults: [null, 12, null, 13, 10, null, null, null, 17, null, null, 20, null, null, null, null, 12, null, null, null, null, null, null],
     },
     {
         slug: 'arvid-lindblad',
@@ -232,8 +236,8 @@ window.drivers = [
         nationality: 'Sueco', age: 18,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Lindblad aporta consistencia a Racing Bulls con un buen ritmo de carrera en su debut en F1.',
-        raceResults: [8, 12, 14, 14, 22, 6, 9, 10, 7, 9, 10, 12, 8, 9, 7, 10, 15, 12, 18],
-        sprintResults: [null, 22, null, 21, 8, null, null, null, 10, null, null, 10, null, null, null, null, 13, null, null],
+        raceResults: [8, 12, 14, 14, 22, 6, 9, 10, 7, 9, 10, 12, 8, 9, 7, 10, 15, 12, 18, 11, 20, 22, 22],
+        sprintResults: [null, 22, null, 21, 8, null, null, null, 10, null, null, 10, null, null, null, null, 13, null, null, null, null, null, null],
     },
     {
         slug: 'gabriel-bortoleto',
@@ -242,16 +246,16 @@ window.drivers = [
         flag: '🇧🇷', flagImg: 'img/flags/br.png',
         photo: 'img/drivers/gabriel-bortoleto.jpg',
         team: 'Audi', teamSlug: 'audi',
-        points: 14, code: 'BOR', colorClass: 'team-audi',
+        points: 15, code: 'BOR', colorClass: 'team-audi',
         nationality: 'Brasileño', age: 20,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Rookie de Audi que ya logró sus primeros puntos en la temporada inaugural del equipo alemán.',
-        raceResults: [9, 21, 13, 12, 13, 11, 11, 11, 8, 8, 11, 13, 11, 13, 15, 18, 22, 13, 8],
-        sprintResults: [null, 13, null, 22, 12, null, null, null, 14, null, null, 9, null, null, null, null, 16, null, null],
+        raceResults: [9, 21, 13, 12, 13, 11, 11, 11, 8, 8, 11, 13, 11, 13, 15, 18, 22, 13, 8, 16, 12, 10, 20],
+        sprintResults: [null, 13, null, 22, 12, null, null, null, 14, null, null, 9, null, null, null, null, 16, null, null, null, null, null, null],
     },
     {
         slug: 'esteban-ocon',
-        position: 16,
+        position: 17,
         name: 'Esteban Ocon',
         flag: '🇫🇷', flagImg: 'img/flags/fr.png',
         photo: 'img/drivers/esteban-ocon.jpg',
@@ -259,9 +263,10 @@ window.drivers = [
         points: 7, code: 'OCO', colorClass: 'team-haas',
         nationality: 'Francés', age: 28,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
+        departed: true,
         bio: 'Ocon aporta experiencia y puntos valiosos para Haas en esta nueva etapa de su carrera.',
-        raceResults: [11, 14, 10, 13, 14, 9, 13, 16, 13, 17, 16, 19, 16, 11, 8, 15, 13, 14, null],
-        sprintResults: [null, 10, null, 11, 13, null, null, null, 16, null, null, 14, null, null, null, null, 10, null, null],
+        raceResults: [11, 14, 10, 13, 14, 9, 13, 16, 13, 17, 16, 19, 16, 11, 8, 15, 13, 14, null, null, null, null, null],
+        sprintResults: [null, 10, null, 11, 13, null, null, null, 16, null, null, 14, null, null, null, null, 10, null, null, null, null, null, null],
     },
     {
         slug: 'alexander-albon',
@@ -274,8 +279,8 @@ window.drivers = [
         nationality: 'Tailandés', age: 29,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Albon ayuda a Williams con actuaciones sólidas y un estilo de manejo agresivo.',
-        raceResults: [12, 22, 20, 10, 20, 8, 18, 17, 21, 15, 17, 17, 17, 15, 20, 21, 18, 17, 11],
-        sprintResults: [null, 16, null, 18, 19, null, null, null, 18, null, null, 16, null, null, null, null, 15, null, null],
+        raceResults: [12, 22, 20, 10, 20, 8, 18, 17, 21, 15, 17, 17, 17, 15, 20, 21, 18, 17, 11, 15, 22, 17, 17],
+        sprintResults: [null, 16, null, 18, 19, null, null, null, 18, null, null, 16, null, null, null, null, 15, null, null, null, null, null, null],
     },
     {
         slug: 'nico-hulkenberg',
@@ -284,12 +289,12 @@ window.drivers = [
         flag: '🇩🇪', flagImg: 'img/flags/de.png',
         photo: 'img/drivers/nico-hulkenberg.jpg',
         team: 'Audi', teamSlug: 'audi',
-        points: 13, code: 'HUL', colorClass: 'team-audi',
+        points: 14, code: 'HUL', colorClass: 'team-audi',
         nationality: 'Alemán', age: 37,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Hülkenberg aporta experiencia y estabilidad al ambicioso proyecto de Audi en Fórmula 1.',
-        raceResults: [22, 11, 11, 19, 12, 13, 20, 12, 22, 13, 9, 8, 12, 10, 11, 11, 8, 11, 14],
-        sprintResults: [null, 20, null, 20, 15, null, null, null, 13, null, null, 22, null, null, null, null, 7, null, null],
+        raceResults: [22, 11, 11, 19, 12, 13, 20, 12, 22, 13, 9, 8, 12, 10, 11, 11, 8, 11, 14, 10, 11, 12, 12],
+        sprintResults: [null, 20, null, 20, 15, null, null, null, 13, null, null, 22, null, null, null, null, 7, null, null, null, null, null, null],
     },
     {
         slug: 'valtteri-bottas',
@@ -302,8 +307,8 @@ window.drivers = [
         nationality: 'Finlandés', age: 35,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Bottas aporta veteranía y técnica de set-up a Cadillac en el inicio de su proyecto en F1.',
-        raceResults: [19, 13, 19, 18, 16, 21, 21, 22, 16, 18, 22, 18, 19, 18, 16, 22, 19, 20, 20],
-        sprintResults: [null, 21, null, 19, 17, null, null, null, 19, null, null, 19, null, null, null, null, 17, null, null],
+        raceResults: [19, 13, 19, 18, 16, 21, 21, 22, 16, 18, 22, 18, 19, 18, 16, 22, 19, 20, 20, 22, 18, 19, 21],
+        sprintResults: [null, 21, null, 19, 17, null, null, null, 19, null, null, 19, null, null, null, null, 17, null, null, null, null, null, null],
     },
     {
         slug: 'sergio-perez',
@@ -316,8 +321,8 @@ window.drivers = [
         nationality: 'Mexicano', age: 35,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Pérez aporta experiencia y liderazgo a Cadillac en su primera temporada en la parrilla.',
-        raceResults: [16, 15, 17, 16, 17, 15, 14, 21, 14, 21, 21, 15, 18, 20, 14, 19, 17, 19, 16],
-        sprintResults: [null, 19, null, 16, 14, null, null, null, 22, null, null, 21, null, null, null, null, 21, null, null],
+        raceResults: [16, 15, 17, 16, 17, 15, 14, 21, 14, 21, 21, 15, 18, 20, 14, 19, 17, 19, 16, 18, 21, 18, 19],
+        sprintResults: [null, 19, null, 16, 14, null, null, null, 22, null, null, 21, null, null, null, null, 21, null, null, null, null, null, null],
     },
     {
         slug: 'lance-stroll',
@@ -330,12 +335,12 @@ window.drivers = [
         nationality: 'Canadiense', age: 26,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Stroll sigue trabajando para encontrar el ritmo en el Aston Martin de nueva generación.',
-        raceResults: [17, 18, 21, 17, 15, 18, 22, 19, 19, 20, 13, 20, 20, 21, 22, 12, 20, 15, 21],
-        sprintResults: [null, 18, null, 17, 16, null, null, null, 21, null, null, 17, null, null, null, null, 22, null, null],
+        raceResults: [17, 18, 21, 17, 15, 18, 22, 19, 19, 20, 13, 20, 20, 21, 22, 12, 20, 15, 21, 21, 17, 21, 18],
+        sprintResults: [null, 18, null, 17, 16, null, null, null, 21, null, null, 17, null, null, null, null, 22, null, null, null, null, null, null],
     },
     {
         slug: 'fernando-alonso',
-        position: 17,
+        position: 18,
         name: 'Fernando Alonso',
         flag: '🇪🇸', flagImg: 'img/flags/es.png',
         photo: 'img/drivers/fernando-alonso.jpg',
@@ -344,8 +349,8 @@ window.drivers = [
         nationality: 'Español', age: 44,
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         bio: 'Alonso aporta experiencia y sabiduría incomparables a Aston Martin en esta temporada de reinicio.',
-        raceResults: [18, 17, 18, 15, 21, 10, 19, 18, 18, 19, 14, 9, 21, 17, 21, 8, 16, 16, 22],
-        sprintResults: [null, 17, null, 15, 22, null, null, null, 20, null, null, 18, null, null, null, null, 11, null, null],
+        raceResults: [18, 17, 18, 15, 21, 10, 19, 18, 18, 19, 14, 9, 21, 17, 21, 8, 16, 16, 22, 12, 19, 20, 16],
+        sprintResults: [null, 17, null, 15, 22, null, null, null, 20, null, null, 18, null, null, null, null, 11, null, null, null, null, null, null],
     },
     {
         slug: 'yuki-tsunoda',
@@ -359,8 +364,8 @@ window.drivers = [
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         substitute: true,
         bio: 'Piloto suplente de Red Bull. Corrió con Racing Bulls en los GP de Países Bajos, Italia y España, con Lawson en el equipo Red Bull en esos fines de semana.',
-        raceResults: [null, null, null, null, null, null, null, null, null, null, null, 11, 10, 14, null, null, null, null, null],
-        sprintResults: [null, null, null, null, null, null, null, null, null, null, null, 13, null, null, null, null, null, null, null],
+        raceResults: [null, null, null, null, null, null, null, null, null, null, null, 11, 10, 14, null, null, null, null, null, null, null, null, null],
+        sprintResults: [null, null, null, null, null, null, null, null, null, null, null, 13, null, null, null, null, null, null, null, null, null, null, null],
     },
     {
         slug: 'ryo-hirakawa',
@@ -374,8 +379,23 @@ window.drivers = [
         wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
         substitute: true,
         bio: 'Piloto de reserva de Haas. Corrió el GP de México en lugar de Esteban Ocon y sumó su primer punto en la F1 al terminar décimo.',
-        raceResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 10],
-        sprintResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        raceResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 10, null, null, null, null],
+        sprintResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+    },
+    {
+        slug: 'rafael-camara',
+        position: 25,
+        name: 'Rafael Câmara',
+        flag: '🇧🇷', flagImg: 'img/flags/br.png',
+        photo: 'img/drivers/rafael-camara.jpg',
+        team: 'Haas', teamSlug: 'haas',
+        points: 0, code: 'CAM', colorClass: 'team-haas',
+        nationality: 'Brasileño', age: 21,
+        wins: 0, podiums: 0, poles: 0, fastestLaps: 0,
+        debutRound: 20,
+        bio: 'Piloto brasileño de la academia de Ferrari y campeón de F3 en 2025. Debutó en la F1 en el GP de Brasil, su carrera de casa, en lugar de Esteban Ocon, y correrá con Haas en 2027.',
+        raceResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 20, 16, 16, 15],
+        sprintResults: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
     },
 ];
 
@@ -385,109 +405,109 @@ window.constructors = [
         slug: 'mercedes', position: 1, name: 'Mercedes',
         flag: '🇩🇪', flagImg: 'img/flags/de.png',
         originFlag: 'img/flags/de.png', baseFlag: 'img/flags/gb.png',
-        points: 630, code: 'MER', colorClass: 'team-mercedes', color: '#00D2BE',
+        points: 736, code: 'MER', colorClass: 'team-mercedes', color: '#00D2BE',
         image: 'img/mercedes.png',
         base: 'Brackley, Reino Unido', origin: 'Alemania',
         teamPrincipal: 'Toto Wolff', engine: 'Mercedes', championships: 8,
         topDrivers: ['Kimi Antonelli', 'George Russell'],
-        description: 'Mercedes lidera el campeonato con velocidad extrema. Antonelli y Russell forman una de las mejores duplas del paddock.',
-        constructorHistory: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        description: 'Mercedes se consagró campeón de constructores 2026 y Antonelli ganó el título de pilotos. Antonelli y Russell formaron una de las mejores duplas del paddock.',
+        constructorHistory: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     },
     {
         slug: 'ferrari', position: 2, name: 'Ferrari',
         flag: '🇮🇹', flagImg: 'img/flags/it.png',
         originFlag: 'img/flags/it.png', baseFlag: 'img/flags/it.png',
-        points: 504, code: 'FER', colorClass: 'team-ferrari', color: '#E8002D',
+        points: 545, code: 'FER', colorClass: 'team-ferrari', color: '#E8002D',
         image: 'img/ferrari.png',
         base: 'Maranello, Italia', origin: 'Italia',
         teamPrincipal: 'Frédéric Vasseur', engine: 'Ferrari', championships: 16,
         topDrivers: ['Charles Leclerc', 'Lewis Hamilton'],
         description: 'Ferrari se mantiene fuerte con dos pilotos de altísimo nivel. Leclerc y Hamilton buscan el título juntos.',
-        constructorHistory: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+        constructorHistory: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
     },
     {
         slug: 'mclaren', position: 4, name: 'McLaren',
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         originFlag: 'img/flags/gb.png', baseFlag: 'img/flags/gb.png',
-        points: 365, code: 'MCL', colorClass: 'team-mclaren', color: '#FF8000',
+        points: 484, code: 'MCL', colorClass: 'team-mclaren', color: '#FF8000',
         image: 'img/mclaren.png',
         base: 'Woking, Reino Unido', origin: 'Reino Unido',
         teamPrincipal: 'Andrea Stella', engine: 'Mercedes', championships: 8,
         topDrivers: ['Lando Norris', 'Oscar Piastri'],
         description: 'McLaren ofrece velocidad y momentos brillantes con una pareja joven y muy competitiva.',
-        constructorHistory: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4],
+        constructorHistory: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4],
     },
     {
         slug: 'red-bull-racing', position: 3, name: 'Red Bull Racing',
         flag: '🇦🇹', flagImg: 'img/flags/at.png',
         originFlag: 'img/flags/at.png', baseFlag: 'img/flags/gb.png',
-        points: 382, code: 'RBR', colorClass: 'team-redbull', color: '#1B3FAB',
+        points: 485, code: 'RBR', colorClass: 'team-redbull', color: '#1B3FAB',
         image: 'img/red-bull.png',
         base: 'Milton Keynes, Reino Unido', origin: 'Austria',
         teamPrincipal: 'Christian Horner', engine: 'Red Bull Powertrains', championships: 7,
         topDrivers: ['Max Verstappen', 'Isack Hadjar'],
         description: 'Red Bull Racing sigue sumando con una mezcla de experiencia y juventud, aunque el nuevo reglamento los alejó del liderato.',
-        constructorHistory: [4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3],
+        constructorHistory: [4, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3],
     },
     {
         slug: 'alpine', position: 6, name: 'Alpine',
         flag: '🇫🇷', flagImg: 'img/flags/fr.png',
         originFlag: 'img/flags/fr.png', baseFlag: 'img/flags/gb.png',
-        points: 69, code: 'ALP', colorClass: 'team-alpine', color: '#005AFF',
+        points: 89, code: 'ALP', colorClass: 'team-alpine', color: '#005AFF',
         image: 'img/alpine.png',
         base: 'Enstone, Reino Unido', origin: 'Francia',
         teamPrincipal: 'Otmar Szafnauer', engine: 'Mercedes', championships: 1,
         topDrivers: ['Pierre Gasly', 'Franco Colapinto'],
         description: 'Alpine suma puntos con buen rendimiento técnico. Colapinto es la gran revelación argentina del equipo.',
-        constructorHistory: [8, 7, 6, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
+        constructorHistory: [8, 7, 6, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],
     },
     {
         slug: 'racing-bulls', position: 5, name: 'Racing Bulls',
         flag: '🇮🇹', flagImg: 'img/flags/it.png',
         originFlag: 'img/flags/at.png', baseFlag: 'img/flags/it.png',
-        points: 108, code: 'RBL', colorClass: 'team-racing-bulls', color: '#3671C6',
+        points: 116, code: 'RBL', colorClass: 'team-racing-bulls', color: '#3671C6',
         image: 'img/visa-rb.png',
         base: 'Faenza, Italia', origin: 'Austria / Italia',
         teamPrincipal: 'Laurent Mekies', engine: 'Red Bull Powertrains', championships: 0,
         topDrivers: ['Liam Lawson', 'Arvid Lindblad'],
         description: 'Racing Bulls progresa con una de las duplas más jóvenes de la parrilla. Lawson y Lindblad buscan puntos cada fin de semana.',
-        constructorHistory: [6, 6, 7, 7, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+        constructorHistory: [6, 6, 7, 7, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
     },
     {
         slug: 'haas', position: 7, name: 'Haas',
         flag: '🇺🇸', flagImg: 'img/flags/us.png',
         originFlag: 'img/flags/us.png', baseFlag: 'img/flags/us.png',
-        points: 31, code: 'HAA', colorClass: 'team-haas', color: '#E10600',
+        points: 32, code: 'HAA', colorClass: 'team-haas', color: '#E10600',
         image: 'img/haas.png',
         base: 'Kannapolis, EE.UU.', origin: 'Estados Unidos',
         teamPrincipal: 'Ayao Komatsu', engine: 'Ferrari', championships: 0,
         topDrivers: ['Oliver Bearman', 'Esteban Ocon'],
         description: 'Haas combina juventud y experiencia. Bearman sorprende como uno de los rookies más sólidos de la temporada.',
-        constructorHistory: [5, 4, 4, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
+        constructorHistory: [5, 4, 4, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7],
     },
     {
         slug: 'williams', position: 9, name: 'Williams',
         flag: '🇬🇧', flagImg: 'img/flags/gb.png',
         originFlag: 'img/flags/gb.png', baseFlag: 'img/flags/gb.png',
-        points: 12, code: 'WIL', colorClass: 'team-williams', color: '#005AFF',
+        points: 16, code: 'WIL', colorClass: 'team-williams', color: '#005AFF',
         image: 'img/williams.png',
         base: 'Grove, Reino Unido', origin: 'Reino Unido',
         teamPrincipal: 'James Vowles', engine: 'Mercedes', championships: 9,
         topDrivers: ['Carlos Sainz', 'Alexander Albon'],
         description: 'Williams suma puntos gracias a dos pilotos experimentados. Sainz aporta liderazgo técnico para acelerar el desarrollo.',
-        constructorHistory: [9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9],
+        constructorHistory: [9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9],
     },
     {
         slug: 'audi', position: 8, name: 'Audi',
         flag: '🇩🇪', flagImg: 'img/flags/de.png',
         originFlag: 'img/flags/de.png', baseFlag: 'img/flags/de.png',
-        points: 27, code: 'AUD', colorClass: 'team-audi', color: '#C0C0C0',
+        points: 29, code: 'AUD', colorClass: 'team-audi', color: '#C0C0C0',
         image: 'img/audi.png',
         base: 'Hinwil, Suiza', origin: 'Alemania',
         teamPrincipal: 'Mattia Binotto', engine: 'Audi', championships: 0,
         topDrivers: ['Gabriel Bortoleto', 'Nico Hülkenberg'],
         description: 'Audi debuta en F1 con ambición y ya suma sus primeros puntos. Bortoleto es la joven promesa del equipo.',
-        constructorHistory: [7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+        constructorHistory: [7, 8, 8, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
     },
     {
         slug: 'cadillac', position: 11, name: 'Cadillac',
@@ -499,7 +519,7 @@ window.constructors = [
         teamPrincipal: 'Mario Andretti Jr.', engine: 'Ferrari', championships: 0,
         topDrivers: ['Valtteri Bottas', 'Sergio Pérez'],
         description: 'Cadillac inicia su aventura en F1 con dos pilotos muy experimentados. El equipo trabaja para encontrar el ritmo del pelotón.',
-        constructorHistory: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
+        constructorHistory: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
     },
     {
         slug: 'aston-martin', position: 10, name: 'Aston Martin',
@@ -511,7 +531,7 @@ window.constructors = [
         teamPrincipal: 'Andy Cowell', engine: 'Mercedes', championships: 0,
         topDrivers: ['Lance Stroll', 'Fernando Alonso'],
         description: 'Aston Martin busca su primer punto mientras ajusta el paquete técnico. Alonso aporta su experiencia única al desarrollo.',
-        constructorHistory: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+        constructorHistory: [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
     }
 ];
 
@@ -882,10 +902,10 @@ window.calendar = [
     { round:17, date:'2026-10-11', name:'GP de Singapur',           circuit:'Marina Bay',        flag:'🇸🇬', flagImg:'img/flags/sg.png', time:'09:00', sprint:true,  status:'done',     winner:'Max Verstappen' },
     { round:18, date:'2026-10-25', name:'GP de EE.UU.',             circuit:'Austin',            flag:'🇺🇸', flagImg:'img/flags/us.png', time:'17:00', sprint:false, status:'done',     winner:'Kimi Antonelli' },
     { round:19, date:'2026-11-01', name:'GP de México',             circuit:'CDMX',              flag:'🇲🇽', flagImg:'img/flags/mx.png', time:'17:00', sprint:false, status:'done',     winner:'Max Verstappen' },
-    { round:20, date:'2026-11-08', name:'GP de Brasil',             circuit:'Interlagos',        flag:'🇧🇷', flagImg:'img/flags/br.png', time:'14:00', sprint:false, status:'upcoming', winner:null },
-    { round:21, date:'2026-11-22', name:'GP de Las Vegas',          circuit:'Las Vegas Strip',   flag:'🇺🇸', flagImg:'img/flags/us.png', time:'01:00', sprint:false, status:'upcoming', winner:null, lateNight:true },
-    { round:22, date:'2026-11-29', name:'GP de Qatar',              circuit:'Lusail',            flag:'🇶🇦', flagImg:'img/flags/qa.png', time:'13:00', sprint:false, status:'upcoming', winner:null },
-    { round:23, date:'2026-12-06', name:'GP de Abu Dhabi',          circuit:'Yas Marina',        flag:'🇦🇪', flagImg:'img/flags/ae.png', time:'10:00', sprint:false, status:'upcoming', winner:null },
+    { round:20, date:'2026-11-08', name:'GP de Brasil',             circuit:'Interlagos',        flag:'🇧🇷', flagImg:'img/flags/br.png', time:'14:00', sprint:false, status:'done',     winner:'Lando Norris' },
+    { round:21, date:'2026-11-22', name:'GP de Las Vegas',          circuit:'Las Vegas Strip',   flag:'🇺🇸', flagImg:'img/flags/us.png', time:'01:00', sprint:false, status:'done',     winner:'Max Verstappen', lateNight:true },
+    { round:22, date:'2026-11-29', name:'GP de Qatar',              circuit:'Lusail',            flag:'🇶🇦', flagImg:'img/flags/qa.png', time:'13:00', sprint:false, status:'done',     winner:'Kimi Antonelli' },
+    { round:23, date:'2026-12-06', name:'GP de Abu Dhabi',          circuit:'Yas Marina',        flag:'🇦🇪', flagImg:'img/flags/ae.png', time:'10:00', sprint:false, status:'done',     winner:'Max Verstappen' },
 ];
 
 // ─── UTILIDADES ───────────────────────────────────────────────────────────────
@@ -962,6 +982,56 @@ window.getTeamTotalPoints = function(slug, drivers, races) {
     races = races || window.races;
     return races.reduce((sum, _, i) => sum + window.getTeamRoundPoints(slug, i, drivers, races), 0);
 };
+// ─── ESTADO DEL CAMPEONATO: qué falta, quién todavía puede ser campeón y cuándo se definió ───
+// Máximo por fin de semana: piloto 25 (+8 si hay sprint); equipo 25+18 (+8+7 si hay sprint).
+// No existe punto por vuelta rápida en 2026. Si un rival puede igualar al líder se lo
+// considera "con chances" (el desempate sería por victorias), por eso la cuenta es estricta.
+window.getChampionshipStatus = function () {
+    const races = window.races, cal = window.calendar;
+    const lastRound = races.reduce((m, r) => Math.max(m, r.round), 0);
+    const maxDriver = rounds => rounds.reduce((s, c) => s + 25 + (c.sprint ? 8 : 0), 0);
+    const maxTeam = rounds => rounds.reduce((s, c) => s + 25 + 18 + (c.sprint ? 8 + 7 : 0), 0);
+    const after = round => cal.filter(c => c.round > round);
+    const remaining = after(lastRound);
+
+    // Primera carrera tras la cual el líder final ya era inalcanzable
+    const clinchedAt = (leaderCum, othersCum, maxFn) => {
+        for (let i = 0; i < races.length; i++) {
+            const left = maxFn(after(races[i].round));
+            if (othersCum.every(c => leaderCum[i] > c[i] + left)) return races[i];
+        }
+        return null;
+    };
+    const build = (list, getPoints, getCum, maxFn) => {
+        const maxLeft = maxFn(remaining);
+        const leader = list[0];
+        const rows = list.map((item, i) => {
+            const points = getPoints(item);
+            const gap = getPoints(leader) - points;
+            const maxPossible = points + maxLeft;
+            let status;
+            if (i === 0) status = list.slice(1).every(o => points > getPoints(o) + maxLeft) ? 'champion' : 'alive';
+            else status = maxPossible >= getPoints(leader) ? 'alive' : 'out';
+            return { item, rank: i + 1, points, gap, maxPossible, status };
+        });
+        const champion = rows[0].status === 'champion' ? rows[0].item : null;
+        const at = champion ? clinchedAt(getCum(champion), list.slice(1).map(getCum), maxFn) : null;
+        return { rows, champion, clinchedAt: at, maxLeft };
+    };
+
+    const drivers = window.getSortedDrivers();
+    const teams = [...window.constructors].sort((a, b) => b.points - a.points);
+    const teamCum = t => {
+        let acc = 0;
+        return races.map((_, i) => (acc += window.getTeamRoundPoints(t.slug, i)));
+    };
+    return {
+        lastRound, remaining,
+        drivers: build(drivers, d => d.points, d => window.getCumulativePoints(d), maxDriver),
+        teams: build(teams, t => t.points, teamCum, maxTeam),
+    };
+};
+
 window.getCumulativePoints = function(driver) {
     let cum = 0;
     return (driver.raceResults || []).map((_, i) => {

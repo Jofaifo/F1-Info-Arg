@@ -120,7 +120,7 @@ function renderDriverStandings() {
         positionCell.textContent = idx + 1;
 
         const nameCell = document.createElement('td');
-        nameCell.textContent = driver.name + (driver.substitute ? ' (suplente)' : '');
+        nameCell.textContent = driver.name + (driver.substitute ? ' (suplente)' : (driver.departed ? ' (ya no corre)' : ''));
 
         const teamCell = document.createElement('td');
         teamCell.appendChild(createTeamCell(driver.team, driver.code, driver.colorClass, driver.teamSlug));
@@ -755,7 +755,7 @@ function renderRaceDetail() {
 
     const classified = drivers.filter(d => d.raceResults && d.raceResults[idx] != null)
         .sort((a, b) => a.raceResults[idx] - b.raceResults[idx]);
-    const absent = drivers.filter(d => d.raceResults && d.raceResults[idx] == null && !d.substitute);
+    const absent = drivers.filter(d => d.raceResults && d.raceResults[idx] == null && !d.substitute && !(d.debutRound && race.round < d.debutRound));
 
     const teamOf = d => {
         const slug = window.getTeamSlugForRound(d, race.round);
@@ -967,12 +967,112 @@ function renderColapinto() {
         ${mate ? '<p class="muted-text rd-note">Las filas resaltadas son las carreras en las que terminó por delante de su compañero.</p>' : ''}`;
 }
 
+// ─── RENDER: BANNER DE CAMPEÓN (home) ─────────────────────────────────────────
+function renderChampionBanner() {
+    const el = document.getElementById('champion-banner');
+    if (!el || !window.getChampionshipStatus) return;
+    const st = window.getChampionshipStatus();
+    const parts = [];
+    if (st.drivers.champion) parts.push(`🏆 ${escapeHtml(st.drivers.champion.name)}, campeón del mundo 2026`);
+    if (st.teams.champion) parts.push(`${escapeHtml(st.teams.champion.name)}, campeón de constructores`);
+    if (!parts.length) { el.style.display = 'none'; return; }
+    el.innerHTML = `<span class="champion-banner-text">${parts.join(' · ')}</span><span class="champion-banner-cta">Ver el campeonato →</span>`;
+    el.style.display = '';
+}
+
+// ─── RENDER: CAMPEONATO (quién ganó, quién puede ganar y qué falta) ───────────
+function renderChampionship() {
+    const el = document.getElementById('champ-content');
+    if (!el) return;
+    const st = window.getChampionshipStatus();
+    const D = st.drivers, T = st.teams, rem = st.remaining;
+    const lastRace = window.races[window.races.length - 1];
+
+    const badge = s => s === 'champion' ? '<span class="champ-badge champ-badge-gold">🏆 Campeón</span>'
+        : (s === 'alive' ? '<span class="champ-badge champ-badge-alive">Con chances</span>'
+        : '<span class="champ-badge champ-badge-out">Sin chances</span>');
+    const clinchText = at => at ? `Se aseguró el título en el GP de ${escapeHtml(at.name)} (ronda ${at.round}), cuando su ventaja ya era mayor que todos los puntos que quedaban en juego.` : '';
+
+    const hero = (label, icon, block, nameHtml, extra) => {
+        if (block.champion) {
+            return `<div class="champ-hero champ-hero-won">
+                <span class="champ-hero-icon">${icon}</span>
+                <div><span class="champ-hero-label">${label}</span>
+                <h2 class="champ-hero-name">${nameHtml}</h2>
+                <p>${block.rows[0].points} puntos. ${clinchText(block.clinchedAt)}</p>${extra || ''}</div></div>`;
+        }
+        const second = block.rows[1];
+        return `<div class="champ-hero">
+            <span class="champ-hero-icon">🏁</span>
+            <div><span class="champ-hero-label">${label}</span>
+            <h2 class="champ-hero-name">Todavía abierto</h2>
+            <p>Lidera ${nameHtml} con ${block.rows[0].points} puntos${second ? `, a ${block.rows[0].points - second.points} del segundo` : ''}.
+            Quedan ${rem.length} ${rem.length === 1 ? 'carrera' : 'carreras'} y ${block.maxLeft} puntos en juego.</p></div></div>`;
+    };
+
+    const dChamp = D.champion;
+    const dName = dChamp ? `<a href="driver.html?slug=${dChamp.slug}">${escapeHtml(dChamp.name)}</a>` : (D.rows[0] ? `<a href="driver.html?slug=${D.rows[0].item.slug}">${escapeHtml(D.rows[0].item.name)}</a>` : '');
+    const tChamp = T.champion;
+    const tName = tChamp ? `<a href="team.html?slug=${tChamp.slug}">${escapeHtml(tChamp.name)}</a>` : (T.rows[0] ? `<a href="team.html?slug=${T.rows[0].item.slug}">${escapeHtml(T.rows[0].item.name)}</a>` : '');
+    const youngest = dChamp && dChamp.slug === 'kimi-antonelli'
+        ? `<p class="champ-note">Con ${dChamp.age} años, es el campeón más joven de la historia de la Fórmula 1.</p>` : '';
+
+    const driverRows = D.rows.map(r => {
+        const d = r.item;
+        const tag = d.substitute ? ' <em class="sprint-tag">suplente</em>' : (d.departed ? ' <em class="sprint-tag">ya no corre</em>' : '');
+        return `<tr class="${r.status === 'out' ? 'champ-out' : ''}">
+            <td class="pos-cell">${r.rank}º</td>
+            <td><span class="rd-dot" style="background:${window.getTeamColor(d.teamSlug)}"></span><a href="driver.html?slug=${d.slug}">${escapeHtml(d.name)}</a>${tag}</td>
+            <td class="pts-mini">${r.points}</td>
+            <td class="pts-mini">${r.gap === 0 ? '—' : '-' + r.gap}</td>
+            <td class="pts-mini">${r.maxPossible}</td>
+            <td>${badge(r.status)}</td></tr>`;
+    }).join('');
+    const teamRows = T.rows.map(r => {
+        const t = r.item;
+        return `<tr class="${r.status === 'out' ? 'champ-out' : ''}">
+            <td class="pos-cell">${r.rank}º</td>
+            <td><span class="rd-dot" style="background:${window.getTeamColor(t.slug)}"></span><a href="team.html?slug=${t.slug}">${escapeHtml(t.name)}</a></td>
+            <td class="pts-mini">${r.points}</td>
+            <td class="pts-mini">${r.gap === 0 ? '—' : '-' + r.gap}</td>
+            <td class="pts-mini">${r.maxPossible}</td>
+            <td>${badge(r.status)}</td></tr>`;
+    }).join('');
+    const head = '<thead><tr><th>Pos.</th><th>%s</th><th>Pts.</th><th>Dif.</th><th>Máx. posible</th><th>Estado</th></tr></thead>';
+
+    const fmtDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long' });
+    const remHtml = rem.length
+        ? `<ul class="champ-remaining">${rem.map(c => `<li><span>${c.flag} <strong>${escapeHtml(c.name)}</strong></span><span class="muted-text">${fmtDate(c.date)}${c.sprint ? ' · con sprint' : ''}</span></li>`).join('')}</ul>`
+        : '<p class="muted-text">La temporada terminó: no quedan carreras por disputar.</p>';
+    const remTitle = rem.length ? '📅 Lo que queda por disputar' : '🏁 Temporada finalizada';
+    const remNote = rem.length
+        ? `Puntos máximos en juego: <strong>${D.maxLeft}</strong> por piloto y <strong>${T.maxLeft}</strong> por equipo.${lastRace ? ` Datos hasta el GP de ${escapeHtml(lastRace.name)}.` : ''}`
+        : `Clasificaciones finales${lastRace ? ` tras el GP de ${escapeHtml(lastRace.name)}` : ''}.`;
+
+    el.innerHTML = `
+        <div class="champ-heroes">
+            ${hero('Campeonato de pilotos', '🏆', D, dName, youngest)}
+            ${hero('Campeonato de constructores', '🏆', T, tName)}
+        </div>
+        <h3 class="rd-h3">${remTitle}</h3>
+        ${remHtml}
+        <p class="muted-text rd-note">${remNote}</p>
+        <h3 class="rd-h3">👤 Pilotos: quién puede ser campeón</h3>
+        <div class="table-scroll"><table class="results-mini-table rd-table champ-table">${head.replace('%s', 'Piloto')}<tbody>${driverRows}</tbody></table></div>
+        <h3 class="rd-h3">🏭 Constructores: quién puede ser campeón</h3>
+        <div class="table-scroll"><table class="results-mini-table rd-table champ-table">${head.replace('%s', 'Equipo')}<tbody>${teamRows}</tbody></table></div>
+        <p class="muted-text rd-note">Cómo se calcula: <strong>Máx. posible</strong> es lo que sumaría un piloto o equipo si ganara todo lo que queda
+        (25 puntos por carrera y 8 por sprint; un equipo, con doblete, 43 por carrera y 15 por sprint). No hay punto por vuelta rápida en 2026.
+        Si un rival puede igualar al líder, se lo cuenta como "con chances" porque el desempate es por victorias.</p>`;
+}
+
 function initPage() {
     var body = document.body;
 
     if (body.classList.contains('page-home')) {
         renderHomeStats();
         renderChampionshipLeaders();
+        renderChampionBanner();
         renderCountdown();
         renderLiveSessionBanner();
         setInterval(renderLiveSessionBanner, 60000);
@@ -1051,6 +1151,10 @@ function initPage() {
     }
     if (body.classList.contains('page-colapinto')) {
         renderColapinto();
+        return;
+    }
+    if (body.classList.contains('page-campeonato')) {
+        renderChampionship();
         return;
     }
 }
@@ -1561,7 +1665,7 @@ window.rookieExtra = {
         dob: '25 de agosto de 2006',
         hometown: 'Bolonia, Italia',
         champion: 'Fórmula Regional Europea 2023',
-        highlight: 'Debutó en 2025 con Mercedes y en 2026, en su segunda temporada, lidera el campeonato.',
+        highlight: 'Debutó en 2025 con Mercedes y en 2026, en su segunda temporada, se consagró campeón del mundo: el más joven de la historia.',
     },
     'isack-hadjar': {
         dob: '28 de febrero de 2005',
@@ -2132,7 +2236,7 @@ function buildH2H() {
     const races = window.races;
 
     return teams.map(team => {
-        const pair = drivers.filter(d => d.teamSlug === team.slug && !d.substitute);
+        const pair = drivers.filter(d => d.teamSlug === team.slug && !d.substitute && !d.departed);
         if (pair.length < 2) return '';
         const [dA, dB] = pair;
         const color = window.getTeamColor(team.slug);
@@ -2424,7 +2528,7 @@ function renderPredictor() {
     }
 
     // Build prediction form for next race
-    const driverOptions = window.drivers.filter(d => !d.substitute).map(d =>
+    const driverOptions = window.drivers.filter(d => !d.substitute && !d.departed).map(d =>
         `<option value="${d.name}">${d.name} (${d.team})</option>`
     ).join('');
 
@@ -2578,7 +2682,9 @@ function renderPredictor() {
 // ─── TRIVIA ───────────────────────────────────────────────────────────────────
 window.triviaQuestions = [
     // 2026
-    { q: '¿Quién lidera el campeonato de pilotos en 2026?', opts: ['George Russell','Kimi Antonelli','Charles Leclerc','Lando Norris'], ans: 1, cat: '2026' },
+    { q: '¿Quién se consagró campeón de pilotos en 2026?', opts: ['George Russell','Kimi Antonelli','Charles Leclerc','Lando Norris'], ans: 1, cat: '2026' },
+    { q: '¿En qué Gran Premio se aseguró Antonelli el título de 2026?', opts: ['Estados Unidos','México','Brasil','Singapur'], ans: 1, cat: '2026' },
+    { q: '¿Qué equipo ganó el campeonato de constructores 2026?', opts: ['Ferrari','McLaren','Mercedes','Red Bull'], ans: 2, cat: '2026' },
     { q: '¿Qué reemplazó al DRS en el reglamento 2026?', opts: ['Aerodinámica activa y Manual Override Mode','Un segundo alerón fijo','Kinetic Push','Turbo Boost'], ans: 0, cat: '2026' },
     { q: '¿Cuántas carreras tiene el calendario 2026 después de las cancelaciones y los cambios de sede?', opts: ['24','23','22','21'], ans: 1, cat: '2026' },
     { q: '¿Cuál fue el primer equipo nuevo en entrar a la F1 en 2026?', opts: ['Audi','Cadillac','Andretti','Porsche'], ans: 1, cat: '2026' },
@@ -2925,6 +3031,7 @@ function initGlobalSearch() {
 
         // Pages
         const pages = [
+            { title: 'Campeonato 2026', sub: 'Campeones, puntos en juego y quién puede ganar', href: 'campeonato.html', icon: '🏆' },
             { title: 'Franco Colapinto', sub: 'Su temporada 2026 en detalle', href: 'colapinto.html', icon: '🇦🇷' },
             { title: 'Estadísticas', sub: 'Victorias, poles, récords', href: 'stats.html', icon: '📊' },
             { title: 'Timeline', sub: 'Evolución del campeonato', href: 'timeline.html', icon: '📈' },

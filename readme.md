@@ -16,6 +16,7 @@ Sitio web en español con la temporada 2026 de la Fórmula 1: clasificación de 
 | `predictor.html`, `trivia.html` | Juegos |
 | `rookies.html`, `glossary.html`, `today.html`, `search.html` | Rookies, glosario, "Este día en la F1" y buscador |
 | `race.html?round=N` | Resultado completo de cada carrera: podio, clasificación, sprint, pole, vuelta rápida y campeonato tras esa fecha |
+| `campeonato.html` | Campeones de pilotos y constructores, quién todavía puede ganar y los puntos que quedan en juego (se calcula solo con los datos) |
 | `colapinto.html` | Temporada de Franco Colapinto: puntos, mejor resultado, comparación con su compañero y carrera por carrera |
 | `admin-login.html`, `admin.html` | Panel para cargar resultados (ver más abajo) |
 
@@ -28,6 +29,7 @@ Sitio web en español con la temporada 2026 de la Fórmula 1: clasificación de 
 - `sw.js`, `manifest.json` — service worker y manifiesto de la PWA (funcionan en la raíz de un dominio o en una subcarpeta).
 - `tools/check-data.js` — chequeo de coherencia de los datos.
 - `tools/build-sitemap.js` — regenera `sitemap.xml`.
+- `.github/workflows/check-data.yml` — GitHub corre el chequeo de datos en cada cambio (pestaña **Actions**).
 - `tools/resize-photo.py` — recorta y guarda la foto de un piloto en el formato del sitio (ver abajo).
 
 ## Cómo se guardan los resultados

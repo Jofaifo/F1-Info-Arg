@@ -11,7 +11,7 @@ require(path.join(root, 'data.js'));
 
 // Cloudflare Pages sirve las páginas sin ".html" (drivers.html → /drivers)
 const pages = ['', 'drivers', 'teams', 'calendar', 'circuits', 'compare', 'stats', 'timeline',
-               'predictor', 'trivia', 'rookies', 'glossary', 'today', 'search', 'colapinto'];
+               'predictor', 'trivia', 'rookies', 'glossary', 'today', 'search', 'colapinto', 'campeonato'];
 const urls = pages.map(p => `${BASE}/${p}`);
 window.races.forEach(r => urls.push(`${BASE}/race?round=${r.round}`));
 window.drivers.forEach(d => urls.push(`${BASE}/driver?slug=${encodeURIComponent(d.slug)}`));

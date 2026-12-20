@@ -15,6 +15,7 @@
   <url><loc>https://f1-info-arg.pages.dev/today</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/search</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/colapinto</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/campeonato</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/race?round=1</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/race?round=2</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/race?round=3</loc></url>
@@ -34,6 +35,10 @@
   <url><loc>https://f1-info-arg.pages.dev/race?round=17</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/race?round=18</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/race?round=19</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/race?round=20</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/race?round=21</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/race?round=22</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/race?round=23</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=kimi-antonelli</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=george-russell</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=charles-leclerc</loc></url>
@@ -58,6 +63,7 @@
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=fernando-alonso</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=yuki-tsunoda</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/driver?slug=ryo-hirakawa</loc></url>
+  <url><loc>https://f1-info-arg.pages.dev/driver?slug=rafael-camara</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/team?slug=mercedes</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/team?slug=ferrari</loc></url>
   <url><loc>https://f1-info-arg.pages.dev/team?slug=mclaren</loc></url>

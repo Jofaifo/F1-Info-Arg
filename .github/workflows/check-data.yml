@@ -1,0 +1,32 @@
+# Revisa los datos y los scripts cada vez que se sube un cambio (también cuando lo publica el panel de admin).
+# El resultado se ve en la pestaña "Actions" de GitHub: tilde verde = todo coherente, cruz roja = hay algo para revisar.
+name: Revisar datos
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Coherencia de los datos (puntos, resultados, equipos, calendario, imágenes)
+        run: node tools/check-data.js
+
+      - name: Sintaxis de los scripts
+        run: |
+          node --check data.js
+          node --check main.js
+          node --check calendar-sessions.js
+          node --check sw.js
+
+      - name: El sitemap está actualizado
+        run: |
+          node tools/build-sitemap.js
+          git diff --exit-code sitemap.xml || (echo "Falta regenerar el sitemap: corré 'node tools/build-sitemap.js' y subí sitemap.xml" && exit 1)
