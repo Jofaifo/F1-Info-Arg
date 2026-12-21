@@ -188,6 +188,12 @@
             gap: 0.5rem;
             align-items: flex-start;
         }
+        .news-tag-picker { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+        .news-tag-picker label { text-transform: none; letter-spacing: 0; font-weight: 600; color: inherit; font-size: 0.85rem; display: flex; align-items: center; gap: 0.35rem; }
+        .news-tag-picker input { width: auto; }
+        .news-admin-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; }
+        .news-admin-row small { color: var(--muted); display: block; }
+        .news-admin-row .btn-row { margin: 0; }
     </style>
 </head>
 <body class="page-admin">
@@ -219,6 +225,7 @@
         <div class="admin-tab" data-tab="calendar-edit">📅 Calendario</div>
         <div class="admin-tab" data-tab="sprint">🏎 Resultado Sprint</div>
         <div class="admin-tab" data-tab="sync">🔌 Sincronizar (API)</div>
+        <div class="admin-tab" data-tab="news">📰 Noticias</div>
         <div class="admin-tab" data-tab="export">💾 Exportar data.js</div>
     </div>
 
@@ -397,6 +404,67 @@
     </div>
 
     <!-- TAB: Exportar -->
+    <!-- TAB: Noticias -->
+    <div class="admin-panel" id="panel-news">
+        <div class="card admin-section">
+            <h2><span class="section-icon">📰</span> <span id="news-form-title">Cargar una noticia</span></h2>
+            <p style="font-size:0.85rem;color:var(--muted);margin:0 0 1rem">
+                Escribí el resumen <strong>con tus propias palabras</strong> (no copies texto de la nota) y poné el enlace a la nota original.
+                El sitio muestra solo el título, tu resumen, la fuente y el enlace.
+            </p>
+            <div class="form-row">
+                <div class="form-group" style="flex:2 1 320px">
+                    <label for="news-title">Título</label>
+                    <input type="text" id="news-title" maxlength="140" placeholder="Ej: Colapinto suma puntos en Las Vegas">
+                </div>
+                <div class="form-group">
+                    <label for="news-date">Fecha</label>
+                    <input type="date" id="news-date">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex:1 1 100%">
+                    <label for="news-summary">Resumen (con tus palabras)</label>
+                    <textarea id="news-summary" rows="3" maxlength="500" placeholder="Entre 20 y 500 caracteres"></textarea>
+                    <small id="news-summary-count" style="color:var(--muted)">0 / 500</small>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="news-source">Fuente (nombre del medio)</label>
+                    <input type="text" id="news-source" maxlength="60" placeholder="Ej: RaceFans">
+                </div>
+                <div class="form-group" style="flex:2 1 320px">
+                    <label for="news-url">Enlace a la nota original</label>
+                    <input type="url" id="news-url" placeholder="https://…">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="flex:1 1 100%">
+                    <label>Etiquetas</label>
+                    <div id="news-tags" class="news-tag-picker"></div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn-primary" id="news-save-btn">Agregar noticia →</button>
+                <button class="btn-secondary" id="news-cancel-btn" style="display:none">Cancelar edición</button>
+            </div>
+        </div>
+
+        <div class="card admin-section">
+            <h2><span class="section-icon">🗂</span> Noticias cargadas</h2>
+            <div id="news-list"></div>
+            <div class="btn-row" style="margin-top:1rem">
+                <button class="btn-primary" id="news-publish-btn">🚀 Publicar en GitHub (news.js)</button>
+                <button class="btn-secondary" id="news-copy-btn">📋 Copiar news.js</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);margin:0.75rem 0 0">
+                Antes de publicar tenés que haber guardado la configuración de GitHub en la pestaña <em>Exportar data.js</em>.
+                Los cambios se ven en el sitio en cuanto GitHub y Cloudflare terminan de publicar.
+            </p>
+        </div>
+    </div>
+
     <div class="admin-panel" id="panel-export">
         <div class="card admin-section">
             <h2><span class="section-icon">💾</span> Exportar bloques de data.js</h2>
@@ -534,6 +602,7 @@
 </footer>
 
 <script src="data.js"></script>
+<script src="news.js"></script>
 <script>
 // ─── ADMIN PANEL LOGIC ────────────────────────────────────────────────────────
 
@@ -1530,6 +1599,151 @@ function initSync() {
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
+// ── NOTICIAS ─────────────────────────────────────────────────────────────────
+const NEWS_TAGS = ['Colapinto', 'Campeonato', 'Carreras', 'Equipos', 'Pilotos', 'Reglamento'];
+let adminNews = JSON.parse(JSON.stringify(window.newsItems || []));
+let newsEditingId = null;
+
+function buildNewsFile(items) {
+    const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+    return '// Noticias escritas a mano desde el panel de admin (pestaña "Noticias").\n' +
+           '// Cada una lleva un resumen con palabras propias y un enlace a la nota original.\n' +
+           'window.newsItems = ' + JSON.stringify(sorted, null, 4) + ';\n';
+}
+
+function validateNews(n) {
+    if (!n.title || n.title.length < 5 || n.title.length > 140) return 'El título debe tener entre 5 y 140 caracteres';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date) || isNaN(new Date(n.date + 'T12:00:00'))) return 'Poné una fecha válida';
+    if (!n.summary || n.summary.length < 20) return 'El resumen es muy corto (mínimo 20 caracteres)';
+    if (n.summary.length > 500) return 'El resumen es muy largo (máximo 500): resumilo con tus palabras';
+    if (n.url && !/^https?:\/\/\S+$/i.test(n.url)) return 'El enlace tiene que empezar con http:// o https://';
+    if (n.url && !n.source) return 'Si ponés un enlace, indicá también la fuente (el nombre del medio)';
+    return '';
+}
+
+function renderNewsList() {
+    const box = document.getElementById('news-list');
+    if (!box) return;
+    box.innerHTML = '';
+    const items = [...adminNews].sort((a, b) => b.date.localeCompare(a.date));
+    if (!items.length) { box.textContent = 'Todavía no cargaste ninguna noticia.'; return; }
+    items.forEach(n => {
+        const row = document.createElement('div');
+        row.className = 'news-admin-row';
+        const info = document.createElement('div');
+        const t = document.createElement('strong'); t.textContent = n.title;
+        const s = document.createElement('small'); s.textContent = `${n.date}${n.source ? ' · ' + n.source : ''}${(n.tags || []).length ? ' · ' + n.tags.join(', ') : ''}`;
+        info.appendChild(t); info.appendChild(s);
+        const btns = document.createElement('div'); btns.className = 'btn-row';
+        const edit = document.createElement('button'); edit.className = 'btn-secondary'; edit.textContent = 'Editar';
+        edit.addEventListener('click', () => loadNewsIntoForm(n.id));
+        const del = document.createElement('button'); del.className = 'btn-secondary'; del.textContent = 'Borrar';
+        del.addEventListener('click', () => {
+            if (!confirm(`¿Borrar "${n.title}"?`)) return;
+            adminNews = adminNews.filter(x => x.id !== n.id);
+            if (newsEditingId === n.id) resetNewsForm();
+            renderNewsList();
+            showToast('Noticia borrada. Publicá para que se vea en el sitio.');
+        });
+        btns.appendChild(edit); btns.appendChild(del);
+        row.appendChild(info); row.appendChild(btns);
+        box.appendChild(row);
+    });
+}
+
+function resetNewsForm() {
+    newsEditingId = null;
+    ['news-title', 'news-summary', 'news-source', 'news-url'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('news-date').value = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll('#news-tags input').forEach(c => { c.checked = false; });
+    document.getElementById('news-save-btn').textContent = 'Agregar noticia →';
+    document.getElementById('news-cancel-btn').style.display = 'none';
+    document.getElementById('news-form-title').textContent = 'Cargar una noticia';
+    updateNewsCount();
+}
+
+function updateNewsCount() {
+    const len = document.getElementById('news-summary').value.length;
+    document.getElementById('news-summary-count').textContent = `${len} / 500`;
+}
+
+function loadNewsIntoForm(id) {
+    const n = adminNews.find(x => x.id === id);
+    if (!n) return;
+    newsEditingId = id;
+    document.getElementById('news-title').value = n.title;
+    document.getElementById('news-date').value = n.date;
+    document.getElementById('news-summary').value = n.summary;
+    document.getElementById('news-source').value = n.source || '';
+    document.getElementById('news-url').value = n.url || '';
+    document.querySelectorAll('#news-tags input').forEach(c => { c.checked = (n.tags || []).includes(c.value); });
+    document.getElementById('news-save-btn').textContent = 'Guardar cambios →';
+    document.getElementById('news-cancel-btn').style.display = '';
+    document.getElementById('news-form-title').textContent = 'Editar noticia';
+    updateNewsCount();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function initNews() {
+    const tagsBox = document.getElementById('news-tags');
+    if (!tagsBox) return;
+    NEWS_TAGS.forEach(tag => {
+        const label = document.createElement('label');
+        const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = tag;
+        label.appendChild(cb); label.appendChild(document.createTextNode(tag));
+        tagsBox.appendChild(label);
+    });
+    resetNewsForm();
+    renderNewsList();
+    document.getElementById('news-summary').addEventListener('input', updateNewsCount);
+    document.getElementById('news-cancel-btn').addEventListener('click', resetNewsForm);
+
+    document.getElementById('news-save-btn').addEventListener('click', () => {
+        const item = {
+            id: newsEditingId || ('n-' + Date.now().toString(36)),
+            date: document.getElementById('news-date').value,
+            title: document.getElementById('news-title').value.trim(),
+            summary: document.getElementById('news-summary').value.trim(),
+            source: document.getElementById('news-source').value.trim(),
+            url: document.getElementById('news-url').value.trim(),
+            tags: [...document.querySelectorAll('#news-tags input:checked')].map(c => c.value)
+        };
+        const problem = validateNews(item);
+        if (problem) { showToast(problem, true); return; }
+        if (!item.source) delete item.source;
+        if (!item.url) delete item.url;
+        const idx = adminNews.findIndex(x => x.id === item.id);
+        if (idx >= 0) adminNews[idx] = item; else adminNews.push(item);
+        const wasEditing = !!newsEditingId;
+        resetNewsForm();
+        renderNewsList();
+        showToast(wasEditing ? '✅ Noticia actualizada. Publicala para que se vea en el sitio.' : '✅ Noticia agregada. Publicala para que se vea en el sitio.');
+    });
+
+    document.getElementById('news-copy-btn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(buildNewsFile(adminNews)); showToast('📋 news.js copiado'); }
+        catch (e) { showToast('No pude copiar al portapapeles', true); }
+    });
+
+    document.getElementById('news-publish-btn').addEventListener('click', async () => {
+        const cfg = getGithubConfig();
+        if (!cfg || !cfg.owner || !cfg.repo || !cfg.token) { showToast('Completá y guardá la configuración de GitHub primero (pestaña Exportar data.js)', true); return; }
+        if (!confirm(`¿Publicar ${adminNews.length} noticia(s) en ${cfg.owner}/${cfg.repo}? Esto comitea news.js directo al repo.`)) return;
+        const btn = document.getElementById('news-publish-btn');
+        const original = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Publicando…';
+        try {
+            const folder = (cfg.path || 'data.js').replace(/[^/]*$/, '');
+            await commitFileToGithub(cfg, folder + 'news.js', buildNewsFile(adminNews), `Actualizar noticias desde el admin — ${new Date().toLocaleString('es-AR')}`);
+            showToast('🚀 Noticias publicadas en GitHub');
+        } catch (e) {
+            showToast('No se pudo publicar: ' + e.message, true);
+        } finally {
+            btn.disabled = false; btn.textContent = original;
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initRaceResult();
     initChampionship();
@@ -1537,6 +1751,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initExport();
     initGithubPublish();
     initSync();
+    initNews();
     checkForNewResults();
 
     // ── SPRINT TAB ────────────────────────────────────────────────────────────

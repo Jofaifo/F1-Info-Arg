@@ -121,6 +121,23 @@ for (const c of w.calendar) {
     if (c.time && c.time !== race.time.replace(' hs', '')) err(`Ronda ${c.round}: calendar.time=${c.time} distinto de la carrera en sesiones (${race.time})`);
 }
 
+// ── Noticias (news.js) ─────────────────────────────────────────────────────
+let news = [];
+try { require(path.join(root, 'news.js')); news = window.newsItems || []; } catch (e) { /* todavía no hay noticias */ }
+const NEWS_TAGS = ['Colapinto', 'Campeonato', 'Carreras', 'Equipos', 'Pilotos', 'Reglamento'];
+const newsIds = new Set();
+news.forEach((n, i) => {
+    const at = `news.js #${i + 1} (${n.id || 'sin id'})`;
+    if (!n.id || newsIds.has(n.id)) err(`${at}: id vacío o repetido`);
+    newsIds.add(n.id);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || '') || isNaN(new Date(n.date + 'T12:00:00'))) err(`${at}: fecha inválida (${n.date})`);
+    if (!n.title || n.title.length < 5 || n.title.length > 140) err(`${at}: el título debe tener entre 5 y 140 caracteres`);
+    if (!n.summary || n.summary.length < 20 || n.summary.length > 500) err(`${at}: el resumen debe tener entre 20 y 500 caracteres (con palabras propias)`);
+    if (n.url && !/^https?:\/\/\S+$/i.test(n.url)) err(`${at}: el enlace debe empezar con http:// o https://`);
+    if (n.url && !n.source) err(`${at}: tiene enlace pero falta el nombre de la fuente`);
+    (n.tags || []).forEach(t => { if (!NEWS_TAGS.includes(t)) err(`${at}: etiqueta desconocida "${t}"`); });
+});
+
 // ── Imágenes referenciadas ─────────────────────────────────────────────────
 const exists = p => p && fs.existsSync(path.join(root, p));
 w.drivers.forEach(d => { ['photo', 'flagImg'].forEach(k => { if (!exists(d[k])) err(`${d.code}: falta la imagen ${k} (${d[k]})`); }); });

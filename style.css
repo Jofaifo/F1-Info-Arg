@@ -2596,3 +2596,40 @@ tr.champ-out td { opacity: 0.6; }
 }
 .table-scroll { overflow-x: auto; }
 @media (max-width: 720px) { .champ-heroes { grid-template-columns: 1fr; } }
+
+/* ─── NOTICIAS (noticias.html y bloque de la home) ───────────────────────────── */
+.news-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+.news-chip {
+    padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer; color: inherit; font-family: inherit;
+    background: rgba(128, 128, 128, 0.1); border: 1px solid var(--border-color);
+}
+.news-chip:hover { border-color: var(--accent-color); }
+.news-chip.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
+.news-count { opacity: 0.7; font-size: 0.75rem; margin-left: 0.2rem; }
+.news-feed { display: grid; gap: 0.9rem; }
+.news-card { padding: 1rem 1.2rem; border-radius: 14px; background: rgba(128, 128, 128, 0.08); border: 1px solid var(--border-color); }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; font-size: 0.8rem; }
+.news-type { font-weight: 700; }
+.news-tag { padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.72rem; background: rgba(128, 128, 128, 0.18); }
+.news-tag-ar { background: rgba(110, 200, 255, 0.22); }
+.news-title { margin: 0 0 0.35rem; font-size: 1.1rem; }
+.news-body { margin: 0; font-size: 0.93rem; line-height: 1.5; }
+.news-foot { margin-top: 0.6rem; font-size: 0.85rem; }
+.news-link { color: var(--accent-color); text-decoration: none; font-weight: 600; }
+.news-link:hover { text-decoration: underline; }
+.news-more { text-align: center; margin-top: 1rem; }
+.news-more-btn {
+    padding: 0.55rem 1.4rem; border-radius: 10px; cursor: pointer; color: inherit; font-family: inherit;
+    background: rgba(128, 128, 128, 0.12); border: 1px solid var(--border-color);
+}
+.news-more-btn:hover { border-color: var(--accent-color); }
+.latest-news-card { margin-bottom: 1rem; }
+.latest-news-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.latest-news-head h2 { margin: 0; font-size: 1.15rem; }
+.latest-news-list { display: grid; gap: 0.4rem; margin-top: 0.7rem; }
+.latest-news-item {
+    display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; text-decoration: none; color: inherit;
+    padding: 0.5rem 0.8rem; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid var(--border-color);
+}
+.latest-news-item:hover { border-color: var(--accent-color); }
+.latest-news-title { font-weight: 600; flex: 1; min-width: 200px; }

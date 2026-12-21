@@ -1066,6 +1066,150 @@ function renderChampionship() {
         Si un rival puede igualar al líder, se lo cuenta como "con chances" porque el desempate es por victorias.</p>`;
 }
 
+// ─── NOTICIAS: notas cargadas a mano + resumen automático de cada fecha ───────
+const NEWS_PAGE_SIZE = 10;
+function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
+function listEs(names) {
+    if (names.length <= 1) return names.join('');
+    return names.slice(0, -1).join(', ') + ' y ' + names[names.length - 1];
+}
+function fmtNewsDate(iso) {
+    if (!iso) return '';
+    return new Date(iso + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// Resumen de una fecha, armado solo con los datos del sitio (resultados, pole, vuelta rápida, campeonato)
+function buildRaceRecap(idx) {
+    const races = window.races, drivers = window.drivers;
+    const race = races[idx];
+    const cal = (window.calendar || []).find(c => c.round === race.round);
+    const cls = drivers.filter(d => d.raceResults && d.raceResults[idx] != null).sort((a, b) => a.raceResults[idx] - b.raceResults[idx]);
+    if (cls.length < 3) return null;
+    const [p1, p2, p3] = cls;
+    const teamName = d => { const t = window.findConstructorBySlug(window.getTeamSlugForRound(d, race.round)); return t ? t.name : d.team; };
+    const st = window.getChampionshipStatus();
+    const cumAt = (d, i) => (i < 0 ? 0 : (window.getCumulativePoints(d)[i] || 0));
+    const lines = [];
+    const tags = ['Resumen'];
+
+    lines.push(`${p1.name} (${teamName(p1)}) ganó el GP de ${race.name}, por delante de ${p2.name} y ${p3.name}.`);
+    if (race.polePosition) lines.push(race.polePosition === p1.name ? 'También había conseguido la pole.' : `La pole fue de ${race.polePosition}.`);
+    if (race.fastestLap) lines.push(`La vuelta rápida fue de ${race.fastestLap}.`);
+    if (race.sprint) {
+        const s = drivers.find(d => d.sprintResults && d.sprintResults[idx] === 1);
+        if (s) lines.push(`El sprint lo ganó ${s.name}.`);
+    }
+
+    const cum = drivers.map(d => ({ d, pts: cumAt(d, idx) })).sort((a, b) => b.pts - a.pts || a.d.name.localeCompare(b.d.name, 'es'));
+    const leader = cum[0], second = cum[1];
+    const dClinch = st.drivers.clinchedAt && st.drivers.clinchedAt.round === race.round ? st.drivers.champion : null;
+    const tClinch = st.teams.clinchedAt && st.teams.clinchedAt.round === race.round ? st.teams.champion : null;
+    if (dClinch) {
+        lines.push(`🏆 ${dClinch.name} se consagró campeón del mundo con ${leader.pts} puntos.`);
+        tags.push('Campeonato');
+    } else {
+        lines.push(`${leader.d.name} lidera el campeonato con ${leader.pts} puntos${second ? `, a ${leader.pts - second.pts} de ${second.d.name}` : ''}.`);
+    }
+    if (tClinch) {
+        lines.push(`🏆 ${tClinch.name} se aseguró el campeonato de constructores.`);
+        if (!tags.includes('Campeonato')) tags.push('Campeonato');
+    }
+    if (idx === races.length - 1 && st.remaining.length === 0) {
+        const top = cum.slice(0, 3).map((x, i) => `${i + 1}.º ${x.d.name} (${x.pts})`);
+        lines.push(`Así terminó el campeonato de pilotos: ${top.join(', ')}.`);
+    }
+    if (idx > 0) {
+        const first = drivers.filter(d => cumAt(d, idx - 1) === 0 && cumAt(d, idx) > 0);
+        if (first.length) lines.push(`Primeros puntos de la temporada para ${listEs(first.map(d => d.name))}.`);
+    }
+    const debuts = drivers.filter(d => d.debutRound === race.round);
+    if (debuts.length) lines.push(`Debut en la F1 de ${listEs(debuts.map(d => d.name))}.`);
+    const subs = cls.filter(d => d.substitute && d.debutRound !== race.round);
+    if (subs.length) lines.push(`Corri${subs.length > 1 ? 'eron' : 'ó'} como suplente${subs.length > 1 ? 's' : ''}: ${listEs(subs.map(d => d.name))}.`);
+    const col = window.findDriverBySlug('franco-colapinto');
+    if (col && col.raceResults && col.raceResults[idx] != null) {
+        const pos = col.raceResults[idx], pts = window.getRoundPoints(col, idx).total;
+        lines.push(`🇦🇷 Colapinto terminó ${pos}º${pts > 0 ? ` y sumó ${pts} ${pts === 1 ? 'punto' : 'puntos'}` : ''}.`);
+        if (pts > 0) tags.push('Colapinto');
+    }
+
+    let title = `GP de ${race.name}: ganó ${p1.name}`;
+    if (dClinch) title += ` y ${dClinch.name} es campeón del mundo`;
+    else if (tClinch) title += ` y ${tClinch.name} es campeón de constructores`;
+    return { type: 'resumen', date: cal ? cal.date : '', round: race.round, title, body: lines.join(' '), tags, href: `race.html?round=${race.round}` };
+}
+
+function getNewsFeed() {
+    const items = [];
+    (window.newsItems || []).forEach(n => items.push({
+        type: 'nota', date: n.date, title: n.title, body: n.summary, source: n.source,
+        url: safeUrl(n.url), tags: n.tags || [], round: 0
+    }));
+    (window.races || []).forEach((_, i) => { const r = buildRaceRecap(i); if (r) items.push(r); });
+    return items.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.round || 0) - (a.round || 0));
+}
+
+function newsCardHtml(it) {
+    const isNote = it.type === 'nota';
+    const tags = (it.tags || []).filter(t => t !== 'Resumen')
+        .map(t => `<span class="news-tag${t === 'Colapinto' ? ' news-tag-ar' : ''}">${t === 'Colapinto' ? '🇦🇷 ' : ''}${escapeHtml(t)}</span>`).join('');
+    let foot;
+    if (isNote) {
+        foot = it.url
+            ? `<a class="news-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">Leer en ${escapeHtml(it.source || 'la fuente')} ↗</a>`
+            : (it.source ? `<span class="muted-text">Fuente: ${escapeHtml(it.source)}</span>` : '');
+    } else {
+        foot = `<a class="news-link" href="${escapeHtml(it.href)}">Ver el resultado completo →</a>`;
+    }
+    return `<article class="news-card">
+        <div class="news-meta"><span class="news-type">${isNote ? '📝 Nota' : '🏁 Resumen'}</span><span class="muted-text">${escapeHtml(fmtNewsDate(it.date))}</span>${tags}</div>
+        <h3 class="news-title">${escapeHtml(it.title)}</h3>
+        <p class="news-body">${escapeHtml(it.body)}</p>
+        ${foot ? `<div class="news-foot">${foot}</div>` : ''}
+    </article>`;
+}
+
+// ─── RENDER: PÁGINA DE NOTICIAS ───────────────────────────────────────────────
+function renderNews() {
+    const feedEl = document.getElementById('news-feed');
+    const filtersEl = document.getElementById('news-filters');
+    const moreEl = document.getElementById('news-more');
+    if (!feedEl || !filtersEl) return;
+    const all = getNewsFeed();
+    const FILTERS = [
+        ['todas', 'Todas', () => true],
+        ['colapinto', '🇦🇷 Colapinto', i => i.tags.includes('Colapinto')],
+        ['campeonato', '🏆 Campeonato', i => i.tags.includes('Campeonato')],
+        ['notas', '📝 Notas', i => i.type === 'nota'],
+        ['resumenes', '🏁 Resúmenes', i => i.type === 'resumen'],
+    ];
+    let active = 'todas', shown = NEWS_PAGE_SIZE;
+    const draw = () => {
+        const f = FILTERS.find(x => x[0] === active);
+        const list = all.filter(f[2]);
+        filtersEl.innerHTML = FILTERS.map(x => `<button type="button" class="news-chip${x[0] === active ? ' active' : ''}" data-f="${x[0]}">${x[1]} <span class="news-count">${all.filter(x[2]).length}</span></button>`).join('');
+        feedEl.innerHTML = list.length ? list.slice(0, shown).map(newsCardHtml).join('') : '<p class="empty-message">No hay novedades con este filtro.</p>';
+        if (moreEl) moreEl.innerHTML = list.length > shown ? `<button type="button" class="news-more-btn" id="news-more-btn">Ver más (${list.length - shown})</button>` : '';
+        filtersEl.querySelectorAll('.news-chip').forEach(b => b.addEventListener('click', () => { active = b.dataset.f; shown = NEWS_PAGE_SIZE; draw(); }));
+        const mb = document.getElementById('news-more-btn');
+        if (mb) mb.addEventListener('click', () => { shown += NEWS_PAGE_SIZE; draw(); });
+    };
+    draw();
+}
+
+// ─── RENDER: ÚLTIMAS NOVEDADES (home) ─────────────────────────────────────────
+function renderLatestNews() {
+    const el = document.getElementById('latest-news');
+    if (!el) return;
+    const items = getNewsFeed().slice(0, 3);
+    el.innerHTML = items.length
+        ? items.map(it => `<a class="latest-news-item" href="noticias.html">
+            <span class="news-type">${it.type === 'nota' ? '📝' : '🏁'}</span>
+            <span class="latest-news-title">${escapeHtml(it.title)}</span>
+            <span class="muted-text">${escapeHtml(fmtNewsDate(it.date))}</span></a>`).join('')
+        : '<p class="muted-text">Todavía no hay novedades.</p>';
+}
+
 function initPage() {
     var body = document.body;
 
@@ -1073,6 +1217,7 @@ function initPage() {
         renderHomeStats();
         renderChampionshipLeaders();
         renderChampionBanner();
+        renderLatestNews();
         renderCountdown();
         renderLiveSessionBanner();
         setInterval(renderLiveSessionBanner, 60000);
@@ -1155,6 +1300,10 @@ function initPage() {
     }
     if (body.classList.contains('page-campeonato')) {
         renderChampionship();
+        return;
+    }
+    if (body.classList.contains('page-news')) {
+        renderNews();
         return;
     }
 }
@@ -3031,6 +3180,7 @@ function initGlobalSearch() {
 
         // Pages
         const pages = [
+            { title: 'Noticias', sub: 'Resumen de cada fecha y novedades de la F1', href: 'noticias.html', icon: '📰' },
             { title: 'Campeonato 2026', sub: 'Campeones, puntos en juego y quién puede ganar', href: 'campeonato.html', icon: '🏆' },
             { title: 'Franco Colapinto', sub: 'Su temporada 2026 en detalle', href: 'colapinto.html', icon: '🇦🇷' },
             { title: 'Estadísticas', sub: 'Victorias, poles, récords', href: 'stats.html', icon: '📊' },

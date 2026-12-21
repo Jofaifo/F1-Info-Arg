@@ -17,6 +17,7 @@ Sitio web en español con la temporada 2026 de la Fórmula 1: clasificación de 
 | `rookies.html`, `glossary.html`, `today.html`, `search.html` | Rookies, glosario, "Este día en la F1" y buscador |
 | `race.html?round=N` | Resultado completo de cada carrera: podio, clasificación, sprint, pole, vuelta rápida y campeonato tras esa fecha |
 | `campeonato.html` | Campeones de pilotos y constructores, quién todavía puede ganar y los puntos que quedan en juego (se calcula solo con los datos) |
+| `noticias.html` | Zona de noticias: un resumen automático de cada Gran Premio (armado con los datos del sitio) más las notas que cargues desde el admin |
 | `colapinto.html` | Temporada de Franco Colapinto: puntos, mejor resultado, comparación con su compañero y carrera por carrera |
 | `admin-login.html`, `admin.html` | Panel para cargar resultados (ver más abajo) |
 
@@ -28,6 +29,7 @@ Sitio web en español con la temporada 2026 de la Fórmula 1: clasificación de 
 - `style.css` — estilos (tema oscuro y claro).
 - `sw.js`, `manifest.json` — service worker y manifiesto de la PWA (funcionan en la raíz de un dominio o en una subcarpeta).
 - `tools/check-data.js` — chequeo de coherencia de los datos.
+- `news.js` — notas de la zona de noticias (se editan desde el panel de admin).
 - `tools/build-sitemap.js` — regenera `sitemap.xml`.
 - `.github/workflows/check-data.yml` — GitHub corre el chequeo de datos en cada cambio (pestaña **Actions**).
 - `tools/resize-photo.py` — recorta y guarda la foto de un piloto en el formato del sitio (ver abajo).
@@ -52,6 +54,12 @@ node tools/check-data.js
 ```
 
 Si algo no cierra (puntos que no coinciden, un día de la semana mal escrito, una imagen que falta…), el script lo lista.
+
+## Noticias
+
+La página `noticias.html` junta dos cosas: un **resumen automático de cada carrera** (se arma solo con los datos: ganador, pole, vuelta rápida, campeonato, primeros puntos, suplentes y cómo le fue a Colapinto) y las **notas que cargues vos** desde el admin, en la pestaña **📰 Noticias**.
+
+Para cada nota se carga el título, la fecha, un **resumen escrito con tus propias palabras**, el nombre de la fuente y el enlace a la nota original. El sitio muestra solo eso: nunca se copia el texto de otros medios. Con el botón **Publicar en GitHub** se sube `news.js` y el cambio se ve enseguida.
 
 ## Fotos de pilotos
 
