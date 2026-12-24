@@ -31,6 +31,7 @@ Sitio web en español con la temporada 2026 de la Fórmula 1: clasificación de 
 - `tools/check-data.js` — chequeo de coherencia de los datos.
 - `news.js` — notas de la zona de noticias (se editan desde el panel de admin).
 - `tools/build-sitemap.js` — regenera `sitemap.xml`.
+- `tools/build-ics.js` — regenera `calendar.ics`, el calendario con todas las sesiones en hora argentina.
 - `.github/workflows/check-data.yml` — GitHub corre el chequeo de datos en cada cambio (pestaña **Actions**).
 - `tools/resize-photo.py` — recorta y guarda la foto de un piloto en el formato del sitio (ver abajo).
 
@@ -54,6 +55,16 @@ node tools/check-data.js
 ```
 
 Si algo no cierra (puntos que no coinciden, un día de la semana mal escrito, una imagen que falta…), el script lo lista.
+
+## Calendario en el celular
+
+`calendar.ics` tiene todas las sesiones de cada fin de semana (con aviso 30 minutos antes de la clasificación, el sprint y la carrera). Se suscribe una sola vez desde la página **Calendario** (botones para iPhone/Mac/Outlook y para Google Calendar) y se mantiene al día solo. Cuando cambien los horarios en `calendar-sessions.js` (por ejemplo, al armar una temporada nueva):
+
+```bash
+node tools/build-ics.js
+```
+
+El script avisa qué rondas omitió si sus horarios no coinciden con el calendario. El workflow de GitHub falla si `calendar.ics` quedó desactualizado.
 
 ## Noticias
 

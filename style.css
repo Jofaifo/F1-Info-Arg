@@ -2633,3 +2633,17 @@ tr.champ-out td { opacity: 0.6; }
 }
 .latest-news-item:hover { border-color: var(--accent-color); }
 .latest-news-title { font-weight: 600; flex: 1; min-width: 200px; }
+
+/* ─── COMPARTIR CARRERA Y SUSCRIPCIÓN AL CALENDARIO ─────────────────────────── */
+.rd-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.2rem; }
+.rd-share-btn {
+    padding: 0.5rem 1rem; border-radius: 10px; cursor: pointer; font-size: 0.88rem; color: inherit; font-family: inherit;
+    background: rgba(128, 128, 128, 0.1); border: 1px solid var(--border-color);
+}
+.rd-share-btn:hover { border-color: var(--accent-color); }
+.ics-card { margin-bottom: 1rem; }
+.ics-card h2 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.ics-card p { margin: 0 0 0.8rem; font-size: 0.92rem; }
+.ics-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ics-actions .btn-ics { text-decoration: none; display: inline-block; }
+

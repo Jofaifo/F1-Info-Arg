@@ -536,6 +536,28 @@ function renderChampionshipLeaders() {
     }
 }
 
+// ─── RENDER: SUSCRIPCIÓN AL CALENDARIO (calendar.ics) ─────────────────────────
+function renderIcsCard() {
+    const el = document.getElementById('ics-card');
+    if (!el) return;
+    const host = window.location.host || 'f1-info-arg.pages.dev';
+    const webcal = `webcal://${host}/calendar.ics`;
+    const google = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`;
+    const upcoming = (window.calendar || []).some(c => c.status !== 'done');
+    const year = new Date(window.calendar[0].date + 'T12:00:00').getFullYear();
+    el.innerHTML = upcoming
+        ? `<h2>📲 Llevate el calendario al celular</h2>
+           <p>Suscribite una sola vez y todas las sesiones (prácticas, clasificación, sprint y carrera) aparecen en tu calendario <strong>con la hora argentina</strong>, con aviso 30 minutos antes de la clasificación, el sprint y la carrera. Si cambia un horario, se actualiza solo.</p>
+           <div class="ics-actions">
+               <a class="btn-ics" href="${webcal}">📅 Suscribirme (iPhone, Mac y Outlook)</a>
+               <a class="btn-ics" href="${google}" target="_blank" rel="noopener noreferrer">Google Calendar (Android y web)</a>
+               <a class="btn-ics" href="calendar.ics" download>⬇ Descargar el archivo</a>
+           </div>`
+        : `<h2>📲 Calendario para el celular</h2>
+           <p>La temporada ${year} ya terminó. Cuando se publique el calendario de la próxima, acá vas a poder suscribirte para tener todas las sesiones en tu celular con la hora argentina. Mientras tanto podés descargar el archivo de esta temporada.</p>
+           <div class="ics-actions"><a class="btn-ics" href="calendar.ics" download>⬇ Descargar calendario ${year}</a></div>`;
+}
+
 function renderCalendar(filter) {
     const list = document.getElementById('calendar-list-dynamic');
     if (!list || !window.calendar) return;
@@ -830,6 +852,10 @@ function renderRaceDetail() {
             <div class="rd-meta-item"><span class="muted-text">Vuelta rápida</span><strong>${race.fastestLap ? driverLink(flDriver) : '<span class="muted-text">Sin dato</span>'}</strong></div>
             ${race.sprint ? '<div class="rd-meta-item"><span class="muted-text">Formato</span><strong>Fin de semana con sprint</strong></div>' : ''}
         </div>
+        <div class="rd-actions">
+            <button type="button" class="rd-share-btn" id="rd-share-btn">📤 Compartir resultado</button>
+            <button type="button" class="rd-share-btn" id="rd-copy-btn">🔗 Copiar enlace</button>
+        </div>
         <div class="rd-podium">${podium}</div>
         <div class="detail-grid">
             <div class="detail-card-main">
@@ -853,6 +879,15 @@ function renderRaceDetail() {
             ${next ? `<a class="rd-nav-link" href="race.html?round=${next.round}">${next.flag} ${escapeHtml(next.name)} →</a>` : '<span></span>'}
         </nav>
         <div class="rd-chips">${chips}</div>`;
+
+    const shareBtn = document.getElementById('rd-share-btn');
+    if (shareBtn) shareBtn.addEventListener('click', () => shareRaceResult(idx));
+    const copyBtn = document.getElementById('rd-copy-btn');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+        const done = txt => { copyBtn.textContent = txt; setTimeout(() => { copyBtn.textContent = '🔗 Copiar enlace'; }, 2000); };
+        try { navigator.clipboard.writeText(window.location.href).then(() => done('✅ Enlace copiado'), () => done('No se pudo copiar')); }
+        catch (e) { done('No se pudo copiar'); }
+    });
 }
 
 // ─── RENDER: SECCIÓN DE COLAPINTO ─────────────────────────────────────────────
@@ -1229,6 +1264,7 @@ function initPage() {
     }
     if (body.classList.contains('page-calendar')) {
         renderCalendar();
+        renderIcsCard();
         initCalendarFilters();
         return;
     }
@@ -3447,6 +3483,99 @@ function shareStandings() {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url; a.download = 'f1-standings-2026.png';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+    }, 'image/png');
+}
+
+function shareRaceResult(idx) {
+    const race = window.races[idx];
+    if (!race) return;
+    const cal = (window.calendar || []).find(c => c.round === race.round);
+    const rows = window.drivers.filter(d => d.raceResults && d.raceResults[idx] != null)
+        .sort((a, b) => a.raceResults[idx] - b.raceResults[idx]).slice(0, 10);
+    const canvas = document.createElement('canvas');
+    const W = 540, ROW_H = 50, HEADER_H = 96, INFO_H = 44, FOOTER_H = 48;
+    canvas.width = W;
+    canvas.height = HEADER_H + INFO_H + rows.length * ROW_H + FOOTER_H;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#0f0f1a';
+    ctx.fillRect(0, 0, W, canvas.height);
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, '#1a0a0a');
+    grad.addColorStop(1, '#0f0f1a');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, HEADER_H);
+    ctx.fillStyle = '#E10600';
+    ctx.fillRect(0, 0, 4, HEADER_H);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 22px Arial';
+    ctx.fillText(`${cal ? cal.name : 'GP de ' + race.name} 2026`, 24, 38);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = '13px Arial';
+    const dateTxt = cal && cal.date ? new Date(cal.date + 'T12:00:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    ctx.fillText(`Resultado de la carrera · Ronda ${race.round}${dateTxt ? ' · ' + dateTxt : ''}`, 24, 62);
+    ctx.fillText(race.sprint ? 'Fin de semana con sprint' : '', 24, 80);
+
+    const infoY = HEADER_H;
+    ctx.fillStyle = 'rgba(255,255,255,0.05)';
+    ctx.fillRect(0, infoY, W, INFO_H);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.font = '12px Arial';
+    ctx.fillText(`Pole: ${race.polePosition || '—'}`, 24, infoY + 26);
+    ctx.textAlign = 'right';
+    ctx.fillText(`Vuelta rápida: ${race.fastestLap || 'sin dato'}`, W - 20, infoY + 26);
+    ctx.textAlign = 'left';
+
+    rows.forEach((d, i) => {
+        const y = HEADER_H + INFO_H + i * ROW_H;
+        const teamSlug = window.getTeamSlugForRound(d, race.round);
+        const team = window.findConstructorBySlug(teamSlug);
+        const color = window.getTeamColor(teamSlug);
+        const pts = window.getRoundPoints(d, idx).total;
+
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'transparent';
+        ctx.fillRect(0, y, W, ROW_H);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, y + 8, 3, ROW_H - 16);
+
+        ctx.fillStyle = i < 3 ? '#FFD700' : 'rgba(255,255,255,0.35)';
+        ctx.font = `bold ${i < 3 ? '20' : '17'}px Arial`;
+        ctx.fillText(`${i + 1}`, 18, y + ROW_H / 2 + 7);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(d.name + (d.substitute ? ' (suplente)' : ''), 44, y + ROW_H / 2 + 3);
+        ctx.fillStyle = color;
+        ctx.font = '11px Arial';
+        ctx.fillText(team ? team.name : d.team, 44, y + ROW_H / 2 + 18);
+
+        ctx.fillStyle = pts > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.3)';
+        ctx.font = 'bold 16px Arial';
+        ctx.textAlign = 'right';
+        ctx.fillText(pts > 0 ? `+${pts} pts` : '—', W - 20, y + ROW_H / 2 + 6);
+        ctx.textAlign = 'left';
+    });
+
+    const fy = HEADER_H + INFO_H + rows.length * ROW_H;
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillRect(0, fy, W, FOOTER_H);
+    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+    ctx.font = '11px Arial';
+    ctx.fillText('F1 Info ARG · @formula1arg__ en Instagram', 20, fy + 28);
+
+    const fileName = `f1-gp-${window.slugify(race.name)}-2026.png`;
+    canvas.toBlob(blob => {
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({ title: `${cal ? cal.name : 'GP de ' + race.name} 2026`, text: `Resultado del ${cal ? cal.name : 'GP de ' + race.name}`, files: [file] });
+        } else {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = fileName;
             a.click();
             URL.revokeObjectURL(url);
         }

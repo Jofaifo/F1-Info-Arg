@@ -30,3 +30,8 @@ jobs:
         run: |
           node tools/build-sitemap.js
           git diff --exit-code sitemap.xml || (echo "Falta regenerar el sitemap: corré 'node tools/build-sitemap.js' y subí sitemap.xml" && exit 1)
+
+      - name: El calendario para el celular (calendar.ics) está actualizado
+        run: |
+          node tools/build-ics.js
+          git diff --exit-code calendar.ics || (echo "Falta regenerar el calendario: corré 'node tools/build-ics.js' y subí calendar.ics" && exit 1)

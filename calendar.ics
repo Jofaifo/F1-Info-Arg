@@ -1,0 +1,1437 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//F1 Info ARG//Calendario//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:F1 2026 · hora argentina
+X-WR-CALDESC:Todas las sesiones de la Fórmula 1 con horarios de Argentina.
+  Se actualiza solo.
+X-WR-TIMEZONE:America/Argentina/Buenos_Aires
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:PT24H
+BEGIN:VEVENT
+UID:f1arg-2026-r1-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260306T063000Z
+DTEND:20260306T073000Z
+SUMMARY:🇦🇺 GP de Australia · Práctica 1
+LOCATION:Melbourne
+DESCRIPTION:Ronda 1 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r1-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260306T100000Z
+DTEND:20260306T110000Z
+SUMMARY:🇦🇺 GP de Australia · Práctica 2
+LOCATION:Melbourne
+DESCRIPTION:Ronda 1 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r1-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260307T063000Z
+DTEND:20260307T073000Z
+SUMMARY:🇦🇺 GP de Australia · Práctica 3
+LOCATION:Melbourne
+DESCRIPTION:Ronda 1 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r1-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260307T100000Z
+DTEND:20260307T110000Z
+SUMMARY:🇦🇺 GP de Australia · Clasificación
+LOCATION:Melbourne
+DESCRIPTION:Ronda 1 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r1-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260308T080000Z
+DTEND:20260308T100000Z
+SUMMARY:🇦🇺 GP de Australia · Carrera
+LOCATION:Melbourne
+DESCRIPTION:Ronda 1 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r2-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260313T083000Z
+DTEND:20260313T093000Z
+SUMMARY:🇨🇳 GP de China · Práctica 1
+LOCATION:Shanghai
+DESCRIPTION:Ronda 2 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r2-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260313T123000Z
+DTEND:20260313T131500Z
+SUMMARY:🇨🇳 GP de China · Clasif. Sprint
+LOCATION:Shanghai
+DESCRIPTION:Ronda 2 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r2-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260314T080000Z
+DTEND:20260314T084000Z
+SUMMARY:🇨🇳 GP de China · Carrera Sprint
+LOCATION:Shanghai
+DESCRIPTION:Ronda 2 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r2-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260314T120000Z
+DTEND:20260314T130000Z
+SUMMARY:🇨🇳 GP de China · Clasificación
+LOCATION:Shanghai
+DESCRIPTION:Ronda 2 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r2-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260315T100000Z
+DTEND:20260315T120000Z
+SUMMARY:🇨🇳 GP de China · Carrera
+LOCATION:Shanghai
+DESCRIPTION:Ronda 2 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r3-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260327T073000Z
+DTEND:20260327T083000Z
+SUMMARY:🇯🇵 GP de Japón · Práctica 1
+LOCATION:Suzuka
+DESCRIPTION:Ronda 3 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r3-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260327T110000Z
+DTEND:20260327T120000Z
+SUMMARY:🇯🇵 GP de Japón · Práctica 2
+LOCATION:Suzuka
+DESCRIPTION:Ronda 3 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r3-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260328T073000Z
+DTEND:20260328T083000Z
+SUMMARY:🇯🇵 GP de Japón · Práctica 3
+LOCATION:Suzuka
+DESCRIPTION:Ronda 3 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r3-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260328T110000Z
+DTEND:20260328T120000Z
+SUMMARY:🇯🇵 GP de Japón · Clasificación
+LOCATION:Suzuka
+DESCRIPTION:Ronda 3 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r3-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260329T090000Z
+DTEND:20260329T110000Z
+SUMMARY:🇯🇵 GP de Japón · Carrera
+LOCATION:Suzuka
+DESCRIPTION:Ronda 3 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r4-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260501T223000Z
+DTEND:20260501T233000Z
+SUMMARY:🇺🇸 GP de Miami · Práctica 1
+LOCATION:Miami Gardens
+DESCRIPTION:Ronda 4 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r4-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260502T020000Z
+DTEND:20260502T024500Z
+SUMMARY:🇺🇸 GP de Miami · Clasif. Sprint
+LOCATION:Miami Gardens
+DESCRIPTION:Ronda 4 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r4-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260502T220000Z
+DTEND:20260502T224000Z
+SUMMARY:🇺🇸 GP de Miami · Carrera Sprint
+LOCATION:Miami Gardens
+DESCRIPTION:Ronda 4 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r4-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260503T020000Z
+DTEND:20260503T030000Z
+SUMMARY:🇺🇸 GP de Miami · Clasificación
+LOCATION:Miami Gardens
+DESCRIPTION:Ronda 4 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r4-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260503T170000Z
+DTEND:20260503T190000Z
+SUMMARY:🇺🇸 GP de Miami · Carrera
+LOCATION:Miami Gardens
+DESCRIPTION:Ronda 4 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r5-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260522T163000Z
+DTEND:20260522T173000Z
+SUMMARY:🇨🇦 GP de Canadá · Práctica 1
+LOCATION:Montreal
+DESCRIPTION:Ronda 5 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r5-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260522T203000Z
+DTEND:20260522T211500Z
+SUMMARY:🇨🇦 GP de Canadá · Clasif. Sprint
+LOCATION:Montreal
+DESCRIPTION:Ronda 5 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r5-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260523T160000Z
+DTEND:20260523T164000Z
+SUMMARY:🇨🇦 GP de Canadá · Carrera Sprint
+LOCATION:Montreal
+DESCRIPTION:Ronda 5 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r5-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260523T200000Z
+DTEND:20260523T210000Z
+SUMMARY:🇨🇦 GP de Canadá · Clasificación
+LOCATION:Montreal
+DESCRIPTION:Ronda 5 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r5-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260524T200000Z
+DTEND:20260524T220000Z
+SUMMARY:🇨🇦 GP de Canadá · Carrera
+LOCATION:Montreal
+DESCRIPTION:Ronda 5 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r6-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260604T173000Z
+DTEND:20260604T183000Z
+SUMMARY:🇲🇨 GP de Mónaco · Práctica 1
+LOCATION:Montecarlo
+DESCRIPTION:Ronda 6 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r6-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260605T163000Z
+DTEND:20260605T173000Z
+SUMMARY:🇲🇨 GP de Mónaco · Práctica 2
+LOCATION:Montecarlo
+DESCRIPTION:Ronda 6 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r6-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260606T153000Z
+DTEND:20260606T163000Z
+SUMMARY:🇲🇨 GP de Mónaco · Práctica 3
+LOCATION:Montecarlo
+DESCRIPTION:Ronda 6 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r6-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260606T190000Z
+DTEND:20260606T200000Z
+SUMMARY:🇲🇨 GP de Mónaco · Clasificación
+LOCATION:Montecarlo
+DESCRIPTION:Ronda 6 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r6-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260607T130000Z
+DTEND:20260607T150000Z
+SUMMARY:🇲🇨 GP de Mónaco · Carrera
+LOCATION:Montecarlo
+DESCRIPTION:Ronda 6 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r7-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260612T173000Z
+DTEND:20260612T183000Z
+SUMMARY:🇪🇸 GP de Barcelona-Catalunya · Práctica 1
+LOCATION:Montmeló
+DESCRIPTION:Ronda 7 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r7-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260612T210000Z
+DTEND:20260612T220000Z
+SUMMARY:🇪🇸 GP de Barcelona-Catalunya · Práctica 2
+LOCATION:Montmeló
+DESCRIPTION:Ronda 7 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r7-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260613T163000Z
+DTEND:20260613T173000Z
+SUMMARY:🇪🇸 GP de Barcelona-Catalunya · Práctica 3
+LOCATION:Montmeló
+DESCRIPTION:Ronda 7 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r7-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260613T200000Z
+DTEND:20260613T210000Z
+SUMMARY:🇪🇸 GP de Barcelona-Catalunya · Clasificación
+LOCATION:Montmeló
+DESCRIPTION:Ronda 7 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r7-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260614T130000Z
+DTEND:20260614T150000Z
+SUMMARY:🇪🇸 GP de Barcelona-Catalunya · Carrera
+LOCATION:Montmeló
+DESCRIPTION:Ronda 7 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r8-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260626T173000Z
+DTEND:20260626T183000Z
+SUMMARY:🇦🇹 GP de Austria · Práctica 1
+LOCATION:Spielberg
+DESCRIPTION:Ronda 8 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r8-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260626T210000Z
+DTEND:20260626T220000Z
+SUMMARY:🇦🇹 GP de Austria · Práctica 2
+LOCATION:Spielberg
+DESCRIPTION:Ronda 8 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r8-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260627T163000Z
+DTEND:20260627T173000Z
+SUMMARY:🇦🇹 GP de Austria · Práctica 3
+LOCATION:Spielberg
+DESCRIPTION:Ronda 8 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r8-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260627T200000Z
+DTEND:20260627T210000Z
+SUMMARY:🇦🇹 GP de Austria · Clasificación
+LOCATION:Spielberg
+DESCRIPTION:Ronda 8 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r8-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260628T130000Z
+DTEND:20260628T150000Z
+SUMMARY:🇦🇹 GP de Austria · Carrera
+LOCATION:Spielberg
+DESCRIPTION:Ronda 8 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r9-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260703T173000Z
+DTEND:20260703T183000Z
+SUMMARY:🇬🇧 GP de Gran Bretaña · Práctica 1
+LOCATION:Silverstone
+DESCRIPTION:Ronda 9 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r9-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260703T213000Z
+DTEND:20260703T221500Z
+SUMMARY:🇬🇧 GP de Gran Bretaña · Clasif. Sprint
+LOCATION:Silverstone
+DESCRIPTION:Ronda 9 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r9-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260704T150000Z
+DTEND:20260704T154000Z
+SUMMARY:🇬🇧 GP de Gran Bretaña · Carrera Sprint
+LOCATION:Silverstone
+DESCRIPTION:Ronda 9 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r9-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260704T190000Z
+DTEND:20260704T200000Z
+SUMMARY:🇬🇧 GP de Gran Bretaña · Clasificación
+LOCATION:Silverstone
+DESCRIPTION:Ronda 9 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r9-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260705T140000Z
+DTEND:20260705T160000Z
+SUMMARY:🇬🇧 GP de Gran Bretaña · Carrera
+LOCATION:Silverstone
+DESCRIPTION:Ronda 9 de la temporada. Horario de Argentina. Más info: https
+ ://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r10-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260717T113000Z
+DTEND:20260717T123000Z
+SUMMARY:🇧🇪 GP de Bélgica · Práctica 1
+LOCATION:Spa-Francorchamps
+DESCRIPTION:Ronda 10 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r10-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260717T150000Z
+DTEND:20260717T160000Z
+SUMMARY:🇧🇪 GP de Bélgica · Práctica 2
+LOCATION:Spa-Francorchamps
+DESCRIPTION:Ronda 10 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r10-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260718T103000Z
+DTEND:20260718T113000Z
+SUMMARY:🇧🇪 GP de Bélgica · Práctica 3
+LOCATION:Spa-Francorchamps
+DESCRIPTION:Ronda 10 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r10-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260718T140000Z
+DTEND:20260718T150000Z
+SUMMARY:🇧🇪 GP de Bélgica · Clasificación
+LOCATION:Spa-Francorchamps
+DESCRIPTION:Ronda 10 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r10-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260719T130000Z
+DTEND:20260719T150000Z
+SUMMARY:🇧🇪 GP de Bélgica · Carrera
+LOCATION:Spa-Francorchamps
+DESCRIPTION:Ronda 10 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r11-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260724T173000Z
+DTEND:20260724T183000Z
+SUMMARY:🇭🇺 GP de Hungría · Práctica 1
+LOCATION:Budapest
+DESCRIPTION:Ronda 11 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r11-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260724T210000Z
+DTEND:20260724T220000Z
+SUMMARY:🇭🇺 GP de Hungría · Práctica 2
+LOCATION:Budapest
+DESCRIPTION:Ronda 11 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r11-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260725T163000Z
+DTEND:20260725T173000Z
+SUMMARY:🇭🇺 GP de Hungría · Práctica 3
+LOCATION:Budapest
+DESCRIPTION:Ronda 11 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r11-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260725T200000Z
+DTEND:20260725T210000Z
+SUMMARY:🇭🇺 GP de Hungría · Clasificación
+LOCATION:Budapest
+DESCRIPTION:Ronda 11 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r11-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260726T130000Z
+DTEND:20260726T150000Z
+SUMMARY:🇭🇺 GP de Hungría · Carrera
+LOCATION:Budapest
+DESCRIPTION:Ronda 11 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r12-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260821T173000Z
+DTEND:20260821T183000Z
+SUMMARY:🇳🇱 GP de Países Bajos · Práctica 1
+LOCATION:Zandvoort
+DESCRIPTION:Ronda 12 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r12-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260821T213000Z
+DTEND:20260821T221500Z
+SUMMARY:🇳🇱 GP de Países Bajos · Clasif. Sprint
+LOCATION:Zandvoort
+DESCRIPTION:Ronda 12 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r12-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260822T150000Z
+DTEND:20260822T154000Z
+SUMMARY:🇳🇱 GP de Países Bajos · Carrera Sprint
+LOCATION:Zandvoort
+DESCRIPTION:Ronda 12 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r12-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260822T190000Z
+DTEND:20260822T200000Z
+SUMMARY:🇳🇱 GP de Países Bajos · Clasificación
+LOCATION:Zandvoort
+DESCRIPTION:Ronda 12 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r12-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260823T130000Z
+DTEND:20260823T150000Z
+SUMMARY:🇳🇱 GP de Países Bajos · Carrera
+LOCATION:Zandvoort
+DESCRIPTION:Ronda 12 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r13-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260904T173000Z
+DTEND:20260904T183000Z
+SUMMARY:🇮🇹 GP de Italia · Práctica 1
+LOCATION:Monza
+DESCRIPTION:Ronda 13 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r13-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260904T210000Z
+DTEND:20260904T220000Z
+SUMMARY:🇮🇹 GP de Italia · Práctica 2
+LOCATION:Monza
+DESCRIPTION:Ronda 13 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r13-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260905T163000Z
+DTEND:20260905T173000Z
+SUMMARY:🇮🇹 GP de Italia · Práctica 3
+LOCATION:Monza
+DESCRIPTION:Ronda 13 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r13-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260905T200000Z
+DTEND:20260905T210000Z
+SUMMARY:🇮🇹 GP de Italia · Clasificación
+LOCATION:Monza
+DESCRIPTION:Ronda 13 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r13-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260906T130000Z
+DTEND:20260906T150000Z
+SUMMARY:🇮🇹 GP de Italia · Carrera
+LOCATION:Monza
+DESCRIPTION:Ronda 13 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r14-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260911T173000Z
+DTEND:20260911T183000Z
+SUMMARY:🇪🇸 GP de España · Práctica 1
+LOCATION:Madrid
+DESCRIPTION:Ronda 14 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r14-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260911T210000Z
+DTEND:20260911T220000Z
+SUMMARY:🇪🇸 GP de España · Práctica 2
+LOCATION:Madrid
+DESCRIPTION:Ronda 14 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r14-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260912T163000Z
+DTEND:20260912T173000Z
+SUMMARY:🇪🇸 GP de España · Práctica 3
+LOCATION:Madrid
+DESCRIPTION:Ronda 14 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r14-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260912T200000Z
+DTEND:20260912T210000Z
+SUMMARY:🇪🇸 GP de España · Clasificación
+LOCATION:Madrid
+DESCRIPTION:Ronda 14 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r14-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20260913T130000Z
+DTEND:20260913T150000Z
+SUMMARY:🇪🇸 GP de España · Carrera
+LOCATION:Madrid
+DESCRIPTION:Ronda 14 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r17-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261009T133000Z
+DTEND:20261009T143000Z
+SUMMARY:🇸🇬 GP de Singapur · Práctica 1
+LOCATION:Marina Bay
+DESCRIPTION:Ronda 17 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r17-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261009T173000Z
+DTEND:20261009T181500Z
+SUMMARY:🇸🇬 GP de Singapur · Clasif. Sprint
+LOCATION:Marina Bay
+DESCRIPTION:Ronda 17 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasif. Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r17-sprint1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261010T130000Z
+DTEND:20261010T134000Z
+SUMMARY:🇸🇬 GP de Singapur · Carrera Sprint
+LOCATION:Marina Bay
+DESCRIPTION:Ronda 17 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera Sprint en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r17-qual2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261010T170000Z
+DTEND:20261010T180000Z
+SUMMARY:🇸🇬 GP de Singapur · Clasificación
+LOCATION:Marina Bay
+DESCRIPTION:Ronda 17 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r17-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261011T120000Z
+DTEND:20261011T140000Z
+SUMMARY:🇸🇬 GP de Singapur · Carrera
+LOCATION:Marina Bay
+DESCRIPTION:Ronda 17 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r18-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261023T193000Z
+DTEND:20261023T203000Z
+SUMMARY:🇺🇸 GP de EE.UU. · Práctica 1
+LOCATION:Austin
+DESCRIPTION:Ronda 18 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r18-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261023T230000Z
+DTEND:20261024T000000Z
+SUMMARY:🇺🇸 GP de EE.UU. · Práctica 2
+LOCATION:Austin
+DESCRIPTION:Ronda 18 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r18-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261024T193000Z
+DTEND:20261024T203000Z
+SUMMARY:🇺🇸 GP de EE.UU. · Práctica 3
+LOCATION:Austin
+DESCRIPTION:Ronda 18 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r18-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261024T230000Z
+DTEND:20261025T000000Z
+SUMMARY:🇺🇸 GP de EE.UU. · Clasificación
+LOCATION:Austin
+DESCRIPTION:Ronda 18 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r18-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261025T200000Z
+DTEND:20261025T220000Z
+SUMMARY:🇺🇸 GP de EE.UU. · Carrera
+LOCATION:Austin
+DESCRIPTION:Ronda 18 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r19-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261030T193000Z
+DTEND:20261030T203000Z
+SUMMARY:🇲🇽 GP de México · Práctica 1
+LOCATION:CDMX
+DESCRIPTION:Ronda 19 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r19-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261030T230000Z
+DTEND:20261031T000000Z
+SUMMARY:🇲🇽 GP de México · Práctica 2
+LOCATION:CDMX
+DESCRIPTION:Ronda 19 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r19-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261031T193000Z
+DTEND:20261031T203000Z
+SUMMARY:🇲🇽 GP de México · Práctica 3
+LOCATION:CDMX
+DESCRIPTION:Ronda 19 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r19-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261031T230000Z
+DTEND:20261101T000000Z
+SUMMARY:🇲🇽 GP de México · Clasificación
+LOCATION:CDMX
+DESCRIPTION:Ronda 19 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r19-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261101T200000Z
+DTEND:20261101T220000Z
+SUMMARY:🇲🇽 GP de México · Carrera
+LOCATION:CDMX
+DESCRIPTION:Ronda 19 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r20-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261106T173000Z
+DTEND:20261106T183000Z
+SUMMARY:🇧🇷 GP de Brasil · Práctica 1
+LOCATION:Interlagos
+DESCRIPTION:Ronda 20 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r20-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261106T210000Z
+DTEND:20261106T220000Z
+SUMMARY:🇧🇷 GP de Brasil · Práctica 2
+LOCATION:Interlagos
+DESCRIPTION:Ronda 20 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r20-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261107T163000Z
+DTEND:20261107T173000Z
+SUMMARY:🇧🇷 GP de Brasil · Práctica 3
+LOCATION:Interlagos
+DESCRIPTION:Ronda 20 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r20-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261107T200000Z
+DTEND:20261107T210000Z
+SUMMARY:🇧🇷 GP de Brasil · Clasificación
+LOCATION:Interlagos
+DESCRIPTION:Ronda 20 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r20-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261108T170000Z
+DTEND:20261108T190000Z
+SUMMARY:🇧🇷 GP de Brasil · Carrera
+LOCATION:Interlagos
+DESCRIPTION:Ronda 20 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r21-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261119T103000Z
+DTEND:20261119T113000Z
+SUMMARY:🇺🇸 GP de Las Vegas · Práctica 1
+LOCATION:Las Vegas Strip
+DESCRIPTION:Ronda 21 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r21-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261120T070000Z
+DTEND:20261120T080000Z
+SUMMARY:🇺🇸 GP de Las Vegas · Práctica 2
+LOCATION:Las Vegas Strip
+DESCRIPTION:Ronda 21 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r21-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261121T070000Z
+DTEND:20261121T080000Z
+SUMMARY:🇺🇸 GP de Las Vegas · Práctica 3
+LOCATION:Las Vegas Strip
+DESCRIPTION:Ronda 21 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r21-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261121T100000Z
+DTEND:20261121T110000Z
+SUMMARY:🇺🇸 GP de Las Vegas · Clasificación
+LOCATION:Las Vegas Strip
+DESCRIPTION:Ronda 21 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r21-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261122T040000Z
+DTEND:20261122T060000Z
+SUMMARY:🇺🇸 GP de Las Vegas · Carrera
+LOCATION:Las Vegas Strip
+DESCRIPTION:Ronda 21 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r22-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261127T143000Z
+DTEND:20261127T153000Z
+SUMMARY:🇶🇦 GP de Qatar · Práctica 1
+LOCATION:Lusail
+DESCRIPTION:Ronda 22 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r22-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261127T180000Z
+DTEND:20261127T190000Z
+SUMMARY:🇶🇦 GP de Qatar · Práctica 2
+LOCATION:Lusail
+DESCRIPTION:Ronda 22 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r22-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261128T143000Z
+DTEND:20261128T153000Z
+SUMMARY:🇶🇦 GP de Qatar · Práctica 3
+LOCATION:Lusail
+DESCRIPTION:Ronda 22 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r22-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261128T180000Z
+DTEND:20261128T190000Z
+SUMMARY:🇶🇦 GP de Qatar · Clasificación
+LOCATION:Lusail
+DESCRIPTION:Ronda 22 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r22-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261129T160000Z
+DTEND:20261129T180000Z
+SUMMARY:🇶🇦 GP de Qatar · Carrera
+LOCATION:Lusail
+DESCRIPTION:Ronda 22 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r23-fp1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261204T143000Z
+DTEND:20261204T153000Z
+SUMMARY:🇦🇪 GP de Abu Dhabi · Práctica 1
+LOCATION:Yas Marina
+DESCRIPTION:Ronda 23 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r23-fp2@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261204T180000Z
+DTEND:20261204T190000Z
+SUMMARY:🇦🇪 GP de Abu Dhabi · Práctica 2
+LOCATION:Yas Marina
+DESCRIPTION:Ronda 23 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r23-fp3@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261205T153000Z
+DTEND:20261205T163000Z
+SUMMARY:🇦🇪 GP de Abu Dhabi · Práctica 3
+LOCATION:Yas Marina
+DESCRIPTION:Ronda 23 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r23-qual1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261205T190000Z
+DTEND:20261205T200000Z
+SUMMARY:🇦🇪 GP de Abu Dhabi · Clasificación
+LOCATION:Yas Marina
+DESCRIPTION:Ronda 23 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Clasificación en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1arg-2026-r23-race1@f1-info-arg.pages.dev
+DTSTAMP:20260101T000000Z
+DTSTART:20261206T130000Z
+DTEND:20261206T150000Z
+SUMMARY:🇦🇪 GP de Abu Dhabi · Carrera
+LOCATION:Yas Marina
+DESCRIPTION:Ronda 23 de la temporada. Horario de Argentina. Más info: http
+ s://f1-info-arg.pages.dev/calendar
+URL:https://f1-info-arg.pages.dev/calendar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Carrera en 30 minutos
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
